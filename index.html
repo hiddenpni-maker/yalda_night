@@ -128,7 +128,7 @@
       #scene3dWrap { height: 430px !important; }
       #gameStageWrap { height: 410px !important; }
       #lanternStageWrap { height: 420px !important; }
-      #musicPlayerBar { padding: 0.75rem 0.9rem !important; }
+      #musicPlayerBar > div { padding: 0.6rem 0.75rem !important; }
       #musicTrackTitle { font-size: 0.88rem !important; }
     }
 
@@ -499,18 +499,65 @@
         </nav>
 
         <!-- Sound & Atmosphere Controls -->
-        <div class="order-2 lg:order-3 flex items-center gap-2">
+        <div class="order-2 lg:order-3 flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button id="musicPlayBtn" type="button" aria-label="پخش یا توقف موسیقی شب یلدا" title="پخش یا توقف موسیقی" class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-600 to-amber-500 hover:from-rose-500 hover:to-amber-400 text-white flex items-center justify-center shadow-lg shrink-0 transition active:scale-95">
+            <i data-mg="play" data-mg-cls="mg-sm"></i>
+          </button>
+          <button id="musicDrawerBtn" type="button" aria-label="انتخاب آهنگ و کنترل صدا" aria-expanded="false" aria-controls="musicPlayerBar" title="انتخاب آهنگ و کنترل صدا" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-amber-400/35 text-amber-100 flex items-center justify-center shrink-0 transition active:scale-95">
+            <i data-mg="music" data-mg-cls="mg-sm"></i>
+          </button>
           <button id="snowToggleBtn" type="button" title="تغییر شدت برف آسمان" class="px-3 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition flex items-center gap-1.5">
             <i data-mg="snow" data-mg-cls="mg-sm"></i>
             <span id="snowLabel" class="hidden sm:inline">برف ملایم</span>
           </button>
-
         </div>
       </div>
+
+      <!-- Top Collapsible Yalda Music Player Panel -->
+      <div id="musicPlayerBar" class="hidden border-t border-amber-400/15 bg-[#090d1a]/95 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <div id="musicEq" class="flex items-end gap-0.5 h-4 shrink-0" aria-hidden="true">
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+            </div>
+            <div class="min-w-0">
+              <div id="musicTrackTitle" class="text-xs sm:text-sm font-bold text-amber-100 truncate">علی مولایی — شبِ طولانی (آخ تو شب یلدای منی)</div>
+              <div id="musicTrackSub" class="text-[11px] text-slate-400 truncate">آهنگ‌های پیش‌فرض: شب طولانی و Miguel Phonk</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+            <select id="musicTrackSelect" aria-label="انتخاب موسیقی پیش‌فرض" class="px-2.5 py-1.5 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border border-amber-400/30 text-[11px] sm:text-xs font-semibold text-amber-100 outline-none cursor-pointer max-w-[165px] sm:max-w-[205px] truncate">
+              <option value="0">شب طولانی (علی مولایی)</option>
+              <option value="1">Miguel Phonk (Violin)</option>
+              <option value="2">سنتور زنده یلدا</option>
+            </select>
+            <button id="musicNextBtn" type="button" title="آهنگ بعدی" aria-label="آهنگ بعدی" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-slate-200 transition">
+              <i data-mg="next" data-mg-cls="mg-sm"></i>
+            </button>
+            <label class="cursor-pointer px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-amber-400/30 text-[11px] font-semibold text-amber-200 transition flex items-center gap-1">
+              <i data-mg="plus" data-mg-cls="mg-sm"></i>
+              <span class="hidden sm:inline">آهنگ دلخواه</span>
+              <input type="file" id="customAudioInput" accept="audio/*" class="hidden" />
+            </label>
+            <div class="hidden sm:flex items-center gap-1.5">
+              <i data-mg="volume" data-mg-cls="mg-sm"></i>
+              <input id="musicVolSlider" type="range" min="0" max="100" value="70" aria-label="میزان صدای موسیقی" class="w-16 accent-amber-400 cursor-pointer" />
+            </div>
+            <button id="musicCloseBtn" type="button" title="بستن پنل موسیقی" aria-label="بستن پنل موسیقی" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-slate-200 flex items-center justify-center transition">
+              <i data-mg="close" data-mg-cls="mg-sm"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <audio id="customAudioEl" src="assets/music.mp3" preload="auto" autoplay loop></audio>
     </header>
 
     <!-- Main Content Area -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 pt-5 sm:pt-8 pb-24">
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 pt-5 sm:pt-8 pb-10">
 
       <!-- ========================================================= -->
       <!-- VIEW 1: INTERACTIVE KORSI ROOM (HOME)                     -->
@@ -1285,48 +1332,6 @@
 
     </main>
 
-    <!-- Floating Yalda Music Player Bar -->
-    <div id="musicPlayerBar" class="sticky bottom-3 z-40 max-w-4xl w-[94%] mx-auto mb-3 persian-card rounded-2xl px-3.5 py-2.5 border border-amber-400/30 shadow-2xl flex flex-wrap items-center justify-between gap-2.5">
-      <div class="flex items-center gap-3 min-w-0 flex-1">
-        <button id="musicPlayBtn" type="button" aria-label="پخش یا توقف موسیقی شب یلدا" class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-600 to-amber-500 hover:from-rose-500 hover:to-amber-400 text-white flex items-center justify-center text-base shadow-lg shrink-0 transition active:scale-95">
-          <i data-mg="play" data-mg-cls="mg-sm"></i>
-        </button>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span id="musicTrackTitle" class="text-xs sm:text-sm font-bold text-amber-100 truncate">علی مولایی — شبِ طولانی (آخ تو شب یلدای منی)</span>
-            <div id="musicEq" class="flex items-end gap-0.5 h-4 shrink-0" aria-hidden="true">
-              <span class="eq-bar"></span>
-              <span class="eq-bar"></span>
-              <span class="eq-bar"></span>
-              <span class="eq-bar"></span>
-            </div>
-          </div>
-          <div id="musicTrackSub" class="text-[11px] text-slate-400 truncate">آهنگ‌های پیش‌فرض: شب طولانی و Miguel Phonk</div>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-        <select id="musicTrackSelect" aria-label="انتخاب موسیقی پیش‌فرض" class="px-2.5 py-1.5 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border border-amber-400/30 text-[11px] sm:text-xs font-semibold text-amber-100 outline-none cursor-pointer max-w-[165px] sm:max-w-[205px] truncate">
-          <option value="0">شب طولانی (علی مولایی)</option>
-          <option value="1">Miguel Phonk (Violin)</option>
-          <option value="2">سنتور زنده یلدا</option>
-        </select>
-        <button id="musicNextBtn" type="button" title="آهنگ بعدی" aria-label="آهنگ بعدی" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-slate-200 transition">
-          <i data-mg="next" data-mg-cls="mg-sm"></i>
-        </button>
-        <label class="cursor-pointer px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-amber-400/30 text-[11px] font-semibold text-amber-200 transition flex items-center gap-1">
-          <i data-mg="plus" data-mg-cls="mg-sm"></i>
-          <span class="hidden sm:inline">آهنگ دلخواه</span>
-          <input type="file" id="customAudioInput" accept="audio/*" class="hidden" />
-        </label>
-        <div class="hidden sm:flex items-center gap-1.5">
-          <i data-mg="volume" data-mg-cls="mg-sm"></i>
-          <input id="musicVolSlider" type="range" min="0" max="100" value="70" aria-label="میزان صدای موسیقی" class="w-16 accent-amber-400 cursor-pointer" />
-        </div>
-      </div>
-      <audio id="customAudioEl" src="assets/music.mp3" preload="auto" autoplay loop></audio>
-    </div>
-
     <!-- Footer -->
     <footer class="border-t border-white/10 py-5 px-4 text-center text-xs text-slate-400">
       <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-center gap-3">
@@ -1569,7 +1574,7 @@
           playSfx('magic', 0.48);
         } else if (target.id === 'releaseWishBtn' || target.id === 'sendGiftBtn') {
           playSfx('confirm', 0.48);
-        } else if (target.id === 'musicNextBtn' || target.id === 'musicPlayBtn' || target.id === 'musicTrackSelect') {
+        } else if (target.id === 'musicNextBtn' || target.id === 'musicPlayBtn' || target.id === 'musicDrawerBtn' || target.id === 'musicCloseBtn' || target.id === 'musicTrackSelect') {
           playSfx('click', 0.32);
         } else if (target.tagName === 'BUTTON' || target.tagName === 'LABEL') {
           playSfx('click', 0.34);
@@ -3611,9 +3616,12 @@
       }
 
       // ============================================================
-      // FLOATING YALDA MUSIC PLAYER (DEFAULT PLAYLIST + CUSTOM MP3)
+      // TOP HEADER YALDA MUSIC PLAYER (DEFAULT PLAYLIST + CUSTOM MP3)
       // ============================================================
       const musicPlayBtn = document.getElementById('musicPlayBtn');
+      const musicDrawerBtn = document.getElementById('musicDrawerBtn');
+      const musicPlayerBar = document.getElementById('musicPlayerBar');
+      const musicCloseBtn = document.getElementById('musicCloseBtn');
       const musicTrackTitle = document.getElementById('musicTrackTitle');
       const musicTrackSub = document.getElementById('musicTrackSub');
       const musicEq = document.getElementById('musicEq');
@@ -3622,6 +3630,28 @@
       const customAudioEl = document.getElementById('customAudioEl');
       const musicTrackSelect = document.getElementById('musicTrackSelect');
       const musicNextBtn = document.getElementById('musicNextBtn');
+
+      function setMusicDrawerOpen(open) {
+        if (!musicPlayerBar || !musicDrawerBtn) return;
+        musicPlayerBar.classList.toggle('hidden', !open);
+        musicDrawerBtn.setAttribute('aria-expanded', String(open));
+        musicDrawerBtn.classList.toggle('ring-1', open);
+        musicDrawerBtn.classList.toggle('ring-amber-400/70', open);
+      }
+      if (musicDrawerBtn) {
+        musicDrawerBtn.addEventListener('click', () => {
+          const isOpen = !musicPlayerBar.classList.contains('hidden');
+          setMusicDrawerOpen(!isOpen);
+        });
+      }
+      if (musicCloseBtn) {
+        musicCloseBtn.addEventListener('click', () => setMusicDrawerOpen(false));
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && musicPlayerBar && !musicPlayerBar.classList.contains('hidden')) {
+          setMusicDrawerOpen(false);
+        }
+      });
 
       const DEFAULT_TRACKS = [
         {
@@ -3679,6 +3709,12 @@
       function updateMusicUI() {
         musicPlayBtn.innerHTML = mgIcon(musicPlaying ? 'pause' : 'play', 'mg-sm');
         musicEq.classList.toggle('eq-playing', musicPlaying);
+        if (musicDrawerBtn) {
+          musicDrawerBtn.classList.toggle('bg-amber-500/15', musicPlaying);
+          musicDrawerBtn.classList.toggle('border-amber-400/70', musicPlaying);
+          musicDrawerBtn.classList.toggle('bg-white/5', !musicPlaying);
+          musicDrawerBtn.classList.toggle('border-amber-400/35', !musicPlaying);
+        }
       }
 
       function selectTrack(idx, autoPlay = true) {
