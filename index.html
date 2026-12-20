@@ -3099,9 +3099,14 @@
 
       const SEED_GIFTS = [];
 
+      const DEFAULT_HOST_NAME = 'میزبانِ خوش‌ذوق';
+      const DEFAULT_HOST_WELCOME = 'خوش اومدی به سفره‌ی یلدای من! یه جمله‌ی قشنگ بنویس و یه هدیه‌ی انیمیشنی برام بفرست تا روی میزم بمونه.';
+      const GIFT_CODES = { pomegranate: 'p', watermelon: 'w', candle: 'c', lantern: 'l', tea: 't', box: 'b' };
+      const CODE_TO_GIFT = { p: 'pomegranate', w: 'watermelon', c: 'candle', l: 'lantern', t: 'tea', b: 'box' };
+
       let hostProfile = safeStorageGet('yalda_host_profile_v1', {
-        name: 'میزبانِ خوش‌ذوق',
-        welcome: 'خوش اومدی به سفره‌ی یلدای من! یه جمله‌ی قشنگ بنویس و یه هدیه‌ی انیمیشنی برام بفرست تا روی میزم بمونه.'
+        name: DEFAULT_HOST_NAME,
+        welcome: DEFAULT_HOST_WELCOME
       });
 
       // ============================================================
@@ -3199,10 +3204,9 @@
       const celebTitle = document.getElementById('celebTitle');
       const celebMessage = document.getElementById('celebMessage');
 
-      function encodePayload(obj) {
+      function encodeTextB64(str) {
         try {
-          const json = JSON.stringify(obj);
-          const bytes = new TextEncoder().encode(json);
+          const bytes = new TextEncoder().encode(String(str || ''));
           let bin = '';
           bytes.forEach(b => { bin += String.fromCharCode(b); });
           return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -3211,32 +3215,84 @@
         }
       }
 
-      function decodePayload(str) {
+      function decodeTextB64(str) {
         try {
+          if (!str) return '';
           let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
           while (b64.length % 4) b64 += '=';
           const bin = atob(b64);
           const bytes = new Uint8Array(bin.length);
           for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-          return JSON.parse(new TextDecoder().decode(bytes));
+          return new TextDecoder().decode(bytes);
+        } catch (_) {
+          return '';
+        }
+      }
+
+      function encodePayload(obj) {
+        try {
+          return encodeTextB64(JSON.stringify(obj));
+        } catch (_) {
+          return '';
+        }
+      }
+
+      function decodePayload(str) {
+        try {
+          const txt = decodeTextB64(str);
+          return txt ? JSON.parse(txt) : null;
         } catch (_) {
           return null;
         }
       }
 
-      function buildShareUrl(payloadObj) {
-        const base = (window.location.href && !window.location.href.startsWith('about:') && !window.location.href.startsWith('blob:'))
+      function getShareBaseUrl() {
+        return (window.location.href && !window.location.href.startsWith('about:') && !window.location.href.startsWith('blob:'))
           ? window.location.href.split('#')[0]
           : 'https://korsi-yalda.app/';
-        return `${base}#yalda=${encodePayload(payloadObj)}`;
+      }
+
+      function buildShareUrl(payloadObj) {
+        return `${getShareBaseUrl()}#yalda=${encodePayload(payloadObj)}`;
+      }
+
+      function normalizeInlineText(str) {
+        return String(str || '').trim().replace(/\s+/g, ' ');
+      }
+
+      function buildHostShareUrl(name, welcome) {
+        const cleanName = String(name || '').trim() || DEFAULT_HOST_NAME;
+        const cleanWelcome = String(welcome || '').trim() || DEFAULT_HOST_WELCOME;
+        const isDefaultWelcome = normalizeInlineText(cleanWelcome) === normalizeInlineText(DEFAULT_HOST_WELCOME);
+        const isDefaultName = cleanName === DEFAULT_HOST_NAME;
+        const base = getShareBaseUrl();
+
+        if (isDefaultName && isDefaultWelcome) {
+          return `${base}#u=0`;
+        }
+        const suffix = isDefaultWelcome ? '' : `~${encodeTextB64(cleanWelcome)}`;
+        if (/^[A-Za-z0-9._-]{1,30}$/.test(cleanName)) {
+          return `${base}#h=${cleanName}${suffix}`;
+        }
+        return `${base}#u=${encodeTextB64(cleanName)}${suffix}`;
+      }
+
+      function buildGiftShareUrl(hostName, sender, giftKey, message) {
+        const code = GIFT_CODES[giftKey] || 'b';
+        const cleanHost = String(hostName || '').trim();
+        const parts = [code, encodeTextB64(sender || 'یک دوست'), encodeTextB64(message || '')];
+        if (cleanHost && cleanHost !== DEFAULT_HOST_NAME) {
+          parts.push(encodeTextB64(cleanHost));
+        }
+        return `${getShareBaseUrl()}#g=${parts.join('~')}`;
       }
 
       function updateHostUI() {
-        const name = hostProfile.name.trim() || 'میزبانِ خوش‌ذوق';
-        const welcome = hostProfile.welcome.trim() || 'خوش اومدی به سفره‌ی یلدای من!';
+        const name = hostProfile.name.trim() || DEFAULT_HOST_NAME;
+        const welcome = hostProfile.welcome.trim() || DEFAULT_HOST_WELCOME;
         hostBannerTitle.textContent = `سفره‌ی یلدایِ ${name}`;
         hostBannerWelcome.textContent = welcome;
-        generatedLinkText.textContent = buildShareUrl({ t: 'host', n: name, w: welcome });
+        generatedLinkText.textContent = buildHostShareUrl(name, welcome);
       }
 
       function setMyLinkMode(mode) {
@@ -3551,13 +3607,12 @@
       document.getElementById('celebDoneBtn').addEventListener('click', () => giftCelebrationOverlay.classList.add('hidden'));
       document.getElementById('copyGiftShareLinkBtn').addEventListener('click', () => {
         if (!activeCelebGift) return;
-        const url = buildShareUrl({
-          t: 'gift',
-          n: hostProfile.name,
-          s: activeCelebGift.sender,
-          g: activeCelebGift.gift,
-          m: activeCelebGift.message
-        });
+        const url = buildGiftShareUrl(
+          hostProfile.name,
+          activeCelebGift.sender,
+          activeCelebGift.gift,
+          activeCelebGift.message
+        );
         copyToClipboard(url, 'لینکِ اختصاصی این هدیه کپی شد! هر کی بازش کنه انیمیشنش اجرا می‌شه.');
       });
 
@@ -3578,16 +3633,47 @@
         openGiftCelebration(hafezGift);
       });
 
-      // Parse incoming #yalda=... hash if someone opened a shared link!
+      // Parse incoming short (#u=, #h=, #g=) or legacy (#yalda=) hash!
       function handleIncomingHash() {
         const hash = window.location.hash || '';
-        if (!hash.startsWith('#yalda=')) return;
-        const data = decodePayload(hash.slice(7));
+        let data = null;
+
+        if (hash.startsWith('#u=') || hash === '#u') {
+          const raw = hash === '#u' ? '0' : hash.slice(3);
+          if (!raw || raw === '0') {
+            data = { t: 'host', n: DEFAULT_HOST_NAME, w: DEFAULT_HOST_WELCOME };
+          } else {
+            const sep = raw.indexOf('~');
+            const nPart = sep >= 0 ? raw.slice(0, sep) : raw;
+            const wPart = sep >= 0 ? raw.slice(sep + 1) : '';
+            const n = decodeTextB64(nPart) || DEFAULT_HOST_NAME;
+            const w = wPart ? (decodeTextB64(wPart) || DEFAULT_HOST_WELCOME) : DEFAULT_HOST_WELCOME;
+            data = { t: 'host', n, w };
+          }
+        } else if (hash.startsWith('#h=')) {
+          const raw = hash.slice(3);
+          const sep = raw.indexOf('~');
+          const nPart = sep >= 0 ? raw.slice(0, sep) : raw;
+          const wPart = sep >= 0 ? raw.slice(sep + 1) : '';
+          const n = decodeURIComponent(nPart || '').trim() || DEFAULT_HOST_NAME;
+          const w = wPart ? (decodeTextB64(wPart) || DEFAULT_HOST_WELCOME) : DEFAULT_HOST_WELCOME;
+          data = { t: 'host', n, w };
+        } else if (hash.startsWith('#g=')) {
+          const parts = hash.slice(3).split('~');
+          const gift = CODE_TO_GIFT[parts[0]] || 'box';
+          const s = decodeTextB64(parts[1] || '') || 'یک دوست';
+          const m = decodeTextB64(parts[2] || '');
+          const n = parts[3] ? decodeTextB64(parts[3]) : '';
+          if (m) data = { t: 'gift', g: gift, s, m, n };
+        } else if (hash.startsWith('#yalda=')) {
+          data = decodePayload(hash.slice(7));
+        }
+
         if (!data) return;
 
         if (data.t === 'host' && data.n) {
           hostProfile.name = data.n;
-          if (data.w) hostProfile.welcome = data.w;
+          hostProfile.welcome = data.w || DEFAULT_HOST_WELCOME;
           hostNameInput.value = hostProfile.name;
           hostWelcomeInput.value = hostProfile.welcome;
           updateHostUI();
