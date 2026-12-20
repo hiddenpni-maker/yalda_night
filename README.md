@@ -1,4 +1,4 @@
-# کرسیِ یلدا 🍉🕯️
+# کرسیِ یلدا
 
 ورود به سایت: [hiddenpni-maker.github.io/yalda_night](https://hiddenpni-maker.github.io/yalda_night/)  
 کانال تلگرام: [@otaqe_pni](https://t.me/otaqe_pni)

@@ -337,6 +337,116 @@
     ::-webkit-scrollbar-track { background: #090d1a; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+    /* === Custom Handcrafted Motion-Graphic Icons (No Emojis) === */
+    .mg-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.25em;
+      height: 1.25em;
+      vertical-align: -0.22em;
+      flex-shrink: 0;
+      line-height: 0;
+      pointer-events: none;
+    }
+    .mg-ico svg { width: 100%; height: 100%; overflow: visible; display: block; }
+    .mg-sm { width: 1.05em; height: 1.05em; }
+    .mg-md { width: 1.35em; height: 1.35em; }
+    .mg-lg { width: 1.85rem; height: 1.85rem; }
+    .mg-xl { width: 2.5rem; height: 2.5rem; }
+    .mg-hero { width: 4.5rem; height: 4.5rem; }
+    .mg-row { display: inline-flex; align-items: center; gap: 0.38rem; }
+    .mg-cluster { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; }
+
+    .mg-flicker { transform-box: fill-box; transform-origin: center bottom; animation: mgFlicker 1.15s ease-in-out infinite alternate; }
+    .mg-halo { transform-box: fill-box; transform-origin: center; animation: mgHalo 2.1s ease-in-out infinite; }
+    .mg-steam-1 { animation: mgSteam 2.2s ease-in-out infinite; }
+    .mg-steam-2 { animation: mgSteam 2.2s ease-in-out 0.8s infinite; }
+    .mg-float { transform-box: fill-box; transform-origin: center; animation: mgFloat 2.8s ease-in-out infinite; }
+    .mg-sway { transform-box: fill-box; transform-origin: center top; animation: mgSway 3.1s ease-in-out infinite; }
+    .mg-spin-slow { transform-box: fill-box; transform-origin: center; animation: mgSpin 9s linear infinite; }
+    .mg-spin-med { transform-box: fill-box; transform-origin: center; animation: mgSpin 4.5s linear infinite; }
+    .mg-pulse { transform-box: fill-box; transform-origin: center; animation: mgPulse 1.8s ease-in-out infinite; }
+    .mg-pulse-fast { transform-box: fill-box; transform-origin: center; animation: mgPulse 1.05s ease-in-out infinite; }
+    .mg-bounce { transform-box: fill-box; transform-origin: center bottom; animation: mgBounce 2.2s ease-in-out infinite; }
+    .mg-bob { transform-box: fill-box; transform-origin: center; animation: mgBob 1.7s ease-in-out infinite; }
+    .mg-page { transform-box: fill-box; transform-origin: left center; animation: mgPage 3.2s ease-in-out infinite; }
+    .mg-wing { transform-box: fill-box; transform-origin: left bottom; animation: mgWing 1.2s ease-in-out infinite alternate; }
+    .mg-bar-1 { transform-box: fill-box; transform-origin: center bottom; animation: mgBar 0.85s ease-in-out infinite alternate; }
+    .mg-bar-2 { transform-box: fill-box; transform-origin: center bottom; animation: mgBar 0.85s ease-in-out 0.25s infinite alternate; }
+    .mg-bar-3 { transform-box: fill-box; transform-origin: center bottom; animation: mgBar 0.85s ease-in-out 0.5s infinite alternate; }
+    .mg-glint { transform-box: fill-box; transform-origin: center; animation: mgGlint 2.6s ease-in-out infinite; }
+    .mg-heart-ring { transform-box: fill-box; transform-origin: center; animation: mgRing 1.9s ease-out infinite; }
+    .mg-glide { transform-box: fill-box; transform-origin: center; animation: mgGlide 2.4s ease-in-out infinite; }
+
+    @keyframes mgFlicker {
+      0% { transform: scale(0.92, 0.94) skewX(-3deg); opacity: 0.9; }
+      50% { transform: scale(1.06, 1.1) skewX(3deg); opacity: 1; }
+      100% { transform: scale(0.96, 1.02) skewX(-2deg); opacity: 0.92; }
+    }
+    @keyframes mgHalo {
+      0%, 100% { transform: scale(0.88); opacity: 0.28; }
+      50% { transform: scale(1.18); opacity: 0.58; }
+    }
+    @keyframes mgSteam {
+      0% { transform: translateY(2px); opacity: 0; }
+      35% { opacity: 0.85; }
+      100% { transform: translateY(-4.5px); opacity: 0; }
+    }
+    @keyframes mgFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.2px); }
+    }
+    @keyframes mgSway {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
+    }
+    @keyframes mgSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes mgPulse {
+      0%, 100% { transform: scale(0.9); opacity: 0.72; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+    @keyframes mgBounce {
+      0%, 70%, 100% { transform: translateY(0) scale(1); }
+      82% { transform: translateY(-2.5px) scale(1.06, 0.94); }
+      92% { transform: translateY(-0.6px) scale(0.98, 1.02); }
+    }
+    @keyframes mgBob {
+      0%, 100% { transform: translateY(-1px); }
+      50% { transform: translateY(2px); }
+    }
+    @keyframes mgPage {
+      0%, 100% { transform: scaleX(1); opacity: 0.92; }
+      50% { transform: scaleX(0.82); opacity: 1; }
+    }
+    @keyframes mgWing {
+      0% { transform: rotate(-8deg) scaleY(1); }
+      100% { transform: rotate(12deg) scaleY(0.88); }
+    }
+    @keyframes mgBar {
+      0% { transform: scaleY(0.32); }
+      100% { transform: scaleY(1); }
+    }
+    @keyframes mgGlint {
+      0%, 65%, 100% { transform: scale(0.75); opacity: 0.35; }
+      80% { transform: scale(1.25); opacity: 1; }
+    }
+    @keyframes mgRing {
+      0% { transform: scale(0.7); opacity: 0.65; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+    @keyframes mgGlide {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(1.4px, -1.4px) rotate(-4deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mg-ico *, .mg-ico { animation: none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -357,7 +467,7 @@
             </div>
           </button>
           <a href="https://t.me/otaqe_pni" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-sky-200 text-[11px] font-semibold transition" dir="ltr">
-            ✈️ @otaqe_pni
+            <i data-mg="plane" data-mg-cls="mg-sm"></i> @otaqe_pni
           </a>
         </div>
 
@@ -365,25 +475,25 @@
         <nav aria-label="بخش‌های شب یلدا" class="order-3 lg:order-2 w-full lg:w-auto overflow-x-auto pb-1 lg:pb-0">
           <div role="tablist" class="flex items-center gap-1.5 min-w-max">
             <button type="button" role="tab" aria-selected="true" data-tab="korsi" class="tab-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-transparent text-slate-200 hover:bg-white/5">
-              🕯️ سفره و کرسی
+              <span class="mg-row"><i data-mg="candle" data-mg-cls="mg-sm"></i> سفره و کرسی</span>
             </button>
             <button type="button" role="tab" aria-selected="false" data-tab="hafez" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-transparent text-slate-200 hover:bg-white/5">
-              📖 فالِ حافظ
+              <span class="mg-row"><i data-mg="book" data-mg-cls="mg-sm"></i> فالِ حافظ</span>
             </button>
             <button type="button" role="tab" aria-selected="false" data-tab="game" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-transparent text-slate-200 hover:bg-white/5">
-              🍎 انارِ جادویی
+              <span class="mg-row"><i data-mg="pomegranate" data-mg-cls="mg-sm"></i> انارِ جادویی</span>
             </button>
             <button type="button" role="tab" aria-selected="false" data-tab="lanterns" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-transparent text-slate-200 hover:bg-white/5">
-              ✨ آسمانِ آرزوها
+              <span class="mg-row"><i data-mg="sparkle" data-mg-cls="mg-sm"></i> آسمانِ آرزوها</span>
             </button>
             <button type="button" role="tab" aria-selected="false" data-tab="mylink" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-transparent text-slate-200 hover:bg-white/5">
-              🎁 لینکِ اختصاصی
+              <span class="mg-row"><i data-mg="gift" data-mg-cls="mg-sm"></i> لینکِ اختصاصی</span>
             </button>
             <button type="button" role="tab" aria-selected="false" data-tab="scene3d" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-transparent text-slate-200 hover:bg-white/5">
-              🌐 صحنه‌ی سه‌بعدی
+              <span class="mg-row"><i data-mg="globe" data-mg-cls="mg-sm"></i> صحنه‌ی سه‌بعدی</span>
             </button>
             <button type="button" role="tab" aria-selected="false" data-tab="card" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-transparent text-slate-200 hover:bg-white/5">
-              🎨 کارتِ یلدایی
+              <span class="mg-row"><i data-mg="palette" data-mg-cls="mg-sm"></i> کارتِ یلدایی</span>
             </button>
           </div>
         </nav>
@@ -391,7 +501,7 @@
         <!-- Sound & Atmosphere Controls -->
         <div class="order-2 lg:order-3 flex items-center gap-2">
           <button id="snowToggleBtn" type="button" title="تغییر شدت برف آسمان" class="px-3 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition flex items-center gap-1.5">
-            <span aria-hidden="true">❄️</span>
+            <i data-mg="snow" data-mg-cls="mg-sm"></i>
             <span id="snowLabel" class="hidden sm:inline">برف ملایم</span>
           </button>
 
@@ -424,11 +534,11 @@
           <!-- Feel-Good Spark & Personal Link CTAs -->
           <div class="flex flex-wrap items-center gap-2.5 shrink-0">
             <button type="button" data-jump="mylink" class="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 font-bold text-sm transition active:scale-95 flex items-center gap-2">
-              <span aria-hidden="true">🎁</span>
+              <i data-mg="gift" data-mg-cls="mg-md"></i>
               لینکِ سفره‌ی خودم
             </button>
             <button id="feelGoodBtn" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-l from-rose-600 to-amber-500 hover:from-rose-500 hover:to-amber-400 text-white font-bold text-sm shadow-lg shadow-rose-900/40 transition active:scale-95 flex items-center gap-2">
-              <span aria-hidden="true">✨</span>
+              <i data-mg="sparkle" data-mg-cls="mg-sm"></i>
               یه حسِ خوبِ یلدایی!
             </button>
           </div>
@@ -451,31 +561,31 @@
 
               <!-- Hotspot 1: Candles -->
               <button type="button" id="hsCandles" class="hotspot" style="left: 15%; top: 50%;" aria-label="روشن یا خاموش کردن شمع‌های کرسی">
-                <span aria-hidden="true">🕯️</span>
+                <i data-mg="candle" data-mg-cls="mg-md"></i>
                 <span class="hotspot-tooltip" id="hsCandlesTip">شمع‌ها روشن‌اند (کلیک برای تغییر)</span>
               </button>
 
               <!-- Hotspot 2: Samovar & Tea -->
               <button type="button" id="hsSamovar" class="hotspot" style="left: 34%; top: 24%;" aria-label="ریختن یک استکان چای زعفرانی داغ">
-                <span aria-hidden="true">🫖</span>
+                <i data-mg="samovar" data-mg-cls="mg-md"></i>
                 <span class="hotspot-tooltip">یک استکان چای داغ بریز!</span>
               </button>
 
               <!-- Hotspot 3: Pomegranates -->
               <button type="button" id="hsPomegranate" class="hotspot" style="left: 48%; top: 68%;" aria-label="انفجار دانه‌های انار و رفتن به بازی انار جادویی">
-                <span aria-hidden="true">🍎</span>
+                <i data-mg="pomegranate" data-mg-cls="mg-md"></i>
                 <span class="hotspot-tooltip">دانه‌های انارِ جادویی!</span>
               </button>
 
               <!-- Hotspot 4: Divan of Hafez -->
               <button type="button" id="hsHafez" class="hotspot" style="left: 78%; top: 72%;" aria-label="گشودن دیوان حافظ و گرفتن فال">
-                <span aria-hidden="true">📖</span>
+                <i data-mg="book" data-mg-cls="mg-md"></i>
                 <span class="hotspot-tooltip">نیت کن و فال حافظ بگیر</span>
               </button>
 
               <!-- Hotspot 5: Snowy Window -->
               <button type="button" id="hsWindow" class="hotspot" style="left: 78%; top: 26%;" aria-label="رفتن به آسمان پرستاره آرزوها">
-                <span aria-hidden="true">🏮</span>
+                <i data-mg="lantern" data-mg-cls="mg-md"></i>
                 <span class="hotspot-tooltip">فانوس آرزو بفرست تو آسمون</span>
               </button>
             </div>
@@ -483,10 +593,10 @@
             <!-- Interactive Status Ribbon (placed cleanly BELOW the Korsi image — zero overlap!) -->
             <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-amber-100/95">
               <span id="korsiHint" class="bg-black/45 px-3 py-1.5 rounded-full border border-amber-400/25">
-                💡 روی آیکون‌های درخشان سفره کلیک کن!
+                <span class="mg-row"><i data-mg="bulb" data-mg-cls="mg-sm"></i> روی آیکون‌های درخشان سفره کلیک کن!</span>
               </span>
               <span id="teaCounterBadge" class="bg-black/45 px-3 py-1.5 rounded-full border border-white/15">
-                ☕ چای‌های نوشیده‌شده: ۰
+                <span class="mg-row"><i data-mg="tea" data-mg-cls="mg-sm"></i> چای‌های نوشیده‌شده: ۰</span>
               </span>
             </div>
           </div>
@@ -497,7 +607,7 @@
             <div class="persian-card rounded-2xl p-4 sm:p-5 space-y-3">
               <div class="flex items-center justify-between">
                 <h2 class="font-bold text-amber-200 text-base flex items-center gap-2">
-                  <span aria-hidden="true">🔥</span> گرمای محفلِ یلدا
+                  <i data-mg="flame" data-mg-cls="mg-md"></i> گرمای محفلِ یلدا
                 </h2>
                 <span id="warmthPercent" class="font-display text-2xl text-amber-300">۳۵٪</span>
               </div>
@@ -513,7 +623,7 @@
             <div class="persian-card-ruby rounded-2xl p-4 sm:p-5 space-y-3">
               <div class="flex items-center justify-between">
                 <h2 class="font-bold text-rose-100 text-sm flex items-center gap-1.5">
-                  <span aria-hidden="true">🌙</span> زمان‌سنجِ شبِ چله
+                  <i data-mg="moon" data-mg-cls="mg-md"></i> زمان‌سنجِ شبِ چله
                 </h2>
                 <span id="countdownModeLabel" class="text-[11px] px-2 py-0.5 rounded-full bg-rose-500/25 text-rose-200">زنده</span>
               </div>
@@ -539,7 +649,7 @@
             <!-- Rotating Feel-Good Blessing Card -->
             <div class="persian-card rounded-2xl p-4 sm:p-5 space-y-2.5">
               <div class="text-xs font-semibold text-emerald-300 flex items-center gap-1.5">
-                <span aria-hidden="true">🍉</span> پیغامِ حال‌خوبِ امشب
+                <i data-mg="watermelon" data-mg-cls="mg-md"></i> پیغامِ حال‌خوبِ امشب
               </div>
               <p id="blessingText" class="text-sm text-amber-50 leading-7 font-medium">
                 «عمرتون به بلندیِ شبِ یلدا، دلتون به سرخیِ دونه‌ی انار و خنده‌هاتون به شیرینیِ هندونه‌ی شبِ چله باشه!»
@@ -551,25 +661,25 @@
         <!-- 4 Creative Station Portals -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <button type="button" data-jump="hafez" class="persian-card hover:border-amber-400/50 rounded-2xl p-4 text-right transition group hover:-translate-y-1">
-            <div class="text-2xl mb-2">📖</div>
+            <div class="mb-2"><i data-mg="book" data-mg-cls="mg-lg"></i></div>
             <h3 class="font-bold text-amber-200 group-hover:text-amber-100">فالِ حافظِ زنده</h3>
             <p class="text-xs text-slate-300 mt-1 leading-relaxed">نیت کن، دیوان تذهیب‌شده رو بگشا و غزل و تعبیرِ دلنشین امشبت رو بخون.</p>
           </button>
 
           <button type="button" data-jump="game" class="persian-card hover:border-rose-400/50 rounded-2xl p-4 text-right transition group hover:-translate-y-1">
-            <div class="text-2xl mb-2">🍎</div>
+            <div class="mb-2"><i data-mg="pomegranate" data-mg-cls="mg-lg"></i></div>
             <h3 class="font-bold text-rose-200 group-hover:text-rose-100">بازی انارِ جادویی</h3>
             <p class="text-xs text-slate-300 mt-1 leading-relaxed">انارها و فانوس‌های طلایی رو در ۳۰ ثانیه بترکون و رکورد شبِ چله رو بزن!</p>
           </button>
 
           <button type="button" data-jump="lanterns" class="persian-card hover:border-teal-400/50 rounded-2xl p-4 text-right transition group hover:-translate-y-1">
-            <div class="text-2xl mb-2">🏮</div>
+            <div class="mb-2"><i data-mg="lantern" data-mg-cls="mg-lg"></i></div>
             <h3 class="font-bold text-teal-200 group-hover:text-teal-100">آسمانِ فانوسِ آرزوها</h3>
             <p class="text-xs text-slate-300 mt-1 leading-relaxed">آرزوی زمستونیت رو بنویس و فانوست رو کنار بقیه آرزوها تو آسمون رها کن.</p>
           </button>
 
           <button type="button" data-jump="card" class="persian-card hover:border-emerald-400/50 rounded-2xl p-4 text-right transition group hover:-translate-y-1">
-            <div class="text-2xl mb-2">🎨</div>
+            <div class="mb-2"><i data-mg="palette" data-mg-cls="mg-lg"></i></div>
             <h3 class="font-bold text-emerald-200 group-hover:text-emerald-100">کارت‌پستال‌ساز یلدایی</h3>
             <p class="text-xs text-slate-300 mt-1 leading-relaxed">کارت تبریک اختصاصی با اسم عزیزانت بساز و با کیفیت بالا دانلود کن.</p>
           </button>
@@ -598,7 +708,7 @@
               />
               <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end justify-center pb-4">
                 <span class="px-4 py-1.5 rounded-full bg-amber-500/90 text-slate-950 font-bold text-xs shadow-lg">
-                  ✨ برای گشودن دیوان کلیک کن
+                  <span class="mg-row"><i data-mg="sparkle" data-mg-cls="mg-sm"></i> برای گشودن دیوان کلیک کن</span>
                 </span>
               </div>
             </div>
@@ -617,7 +727,7 @@
             </div>
 
             <button id="openHafezBtn" type="button" class="w-full py-3 rounded-xl bg-gradient-to-l from-amber-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-white font-bold text-sm shadow-lg transition active:scale-95">
-              ای حافظِ شیرازی، فالم را بگشا ✨
+              <span class="mg-row">ای حافظِ شیرازی، فالم را بگشا <i data-mg="sparkle" data-mg-cls="mg-sm"></i></span>
             </button>
           </div>
 
@@ -629,7 +739,7 @@
                   <div class="text-xs font-bold text-rose-800" id="hafezGhazalNum">غزلِ برگزیده‌ی شبِ یلدا</div>
                   <h3 class="font-display text-2xl sm:text-3xl text-amber-950 mt-0.5" id="hafezTitle">مژده‌ی وصال و آرامش</h3>
                 </div>
-                <span class="text-3xl" aria-hidden="true">🕊️</span>
+                <i data-mg="dove" data-mg-cls="mg-xl"></i>
               </div>
 
               <div id="hafezUserNiyatBadge" class="hidden text-xs bg-amber-900/10 text-amber-950 px-3 py-1.5 rounded-lg font-medium"></div>
@@ -642,7 +752,7 @@
               <!-- Interpretation -->
               <div class="bg-amber-900/10 border border-amber-800/20 rounded-xl p-4 space-y-1.5">
                 <div class="text-xs font-bold text-rose-900 flex items-center gap-1.5">
-                  <span aria-hidden="true">🌟</span> تعبیرِ دلنشینِ فالِ تو:
+                  <i data-mg="star" data-mg-cls="mg-md"></i> تعبیرِ دلنشینِ فالِ تو:
                 </div>
                 <p id="hafezMeaning" class="text-sm text-stone-800 leading-7">
                   <!-- Populated by JS -->
@@ -652,14 +762,14 @@
               <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <div class="flex flex-wrap items-center gap-2">
                   <button id="copyHafezBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-900/15 hover:bg-amber-900/25 text-amber-950 font-semibold text-xs transition flex items-center gap-1.5">
-                    📋 کپی کردن متن فال
+                    <span class="mg-row"><i data-mg="copy" data-mg-cls="mg-sm"></i> کپی کردن متن فال</span>
                   </button>
                   <button id="giftHafezBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-800/15 hover:bg-emerald-800/25 text-emerald-950 font-semibold text-xs transition flex items-center gap-1.5">
-                    🎁 تقدیم این فال به سفره‌ی اختصاصی
+                    <span class="mg-row"><i data-mg="gift" data-mg-cls="mg-sm"></i> تقدیم این فال به سفره‌ی اختصاصی</span>
                   </button>
                 </div>
                 <button id="anotherHafezBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-800 hover:bg-rose-700 text-amber-50 font-semibold text-xs transition flex items-center gap-1.5">
-                  🔄 نیت جدید و فال دیگر
+                  <span class="mg-row"><i data-mg="refresh" data-mg-cls="mg-sm"></i> نیت جدید و فال دیگر</span>
                 </button>
               </div>
             </div>
@@ -680,10 +790,10 @@
           </div>
           <div class="flex items-center gap-2">
             <button id="gamePauseBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white transition" disabled>
-              ⏸️ توقف
+              <span class="mg-row"><i data-mg="pause" data-mg-cls="mg-sm"></i> توقف</span>
             </button>
             <button id="gameRestartBtn" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-l from-rose-600 to-amber-500 hover:from-rose-500 hover:to-amber-400 text-xs font-bold text-white shadow transition">
-              🎮 شروع / از نو
+              <span class="mg-row"><i data-mg="gamepad" data-mg-cls="mg-sm"></i> شروع / از نو</span>
             </button>
           </div>
         </div>
@@ -715,13 +825,13 @@
 
             <!-- Start / Game Over Overlay -->
             <div id="gameOverlay" class="absolute inset-0 bg-slate-950/75 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center space-y-4">
-              <div id="gameOverlayEmoji" class="text-5xl">🍎🍉🏮</div>
+              <div id="gameOverlayEmoji" class="mg-cluster"><i data-mg="pomegranate" data-mg-cls="mg-xl"></i><i data-mg="watermelon" data-mg-cls="mg-xl"></i><i data-mg="lantern" data-mg-cls="mg-xl"></i></div>
               <h3 id="gameOverlayTitle" class="font-display text-3xl sm:text-4xl text-amber-200">آماده‌ی ترکوندنِ انارهای یلدایی؟</h3>
               <p id="gameOverlayDesc" class="text-sm text-slate-300 max-w-md leading-relaxed">
                 انارها رو بترکون تا دونه‌های یاقوتیشون بریزه! فانوس‌های طلایی بهت زمان اضافه می‌دن. با کلیک، لمس صفحه یا کلید Space بازی کن.
               </p>
               <button id="gameStartMainBtn" type="button" class="px-7 py-3 rounded-xl bg-gradient-to-l from-rose-600 to-amber-500 hover:from-rose-500 hover:to-amber-400 text-white font-bold text-base shadow-xl shadow-rose-900/40 transition active:scale-95">
-                شروعِ بازیِ ۳۰ ثانیه‌ای ✨
+                <span class="mg-row">شروعِ بازیِ ۳۰ ثانیه‌ای <i data-mg="sparkle" data-mg-cls="mg-sm"></i></span>
               </button>
             </div>
           </div>
@@ -740,7 +850,7 @@
             </p>
           </div>
           <div class="text-xs px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-200 font-medium shrink-0">
-            🏮 فانوس‌های روشن در آسمان: <span id="lanternCount">۰</span>
+            <span class="mg-row"><i data-mg="lantern" data-mg-cls="mg-sm"></i> فانوس‌های روشن در آسمان: <span id="lanternCount">۰</span></span>
           </div>
         </div>
 
@@ -754,13 +864,13 @@
               <div id="lanternPopover" class="hidden absolute bottom-4 inset-x-4 sm:inset-x-auto sm:right-4 sm:w-80 bg-[#0b1022]/95 border border-amber-400/45 rounded-2xl p-4 shadow-2xl space-y-2.5 backdrop-blur-md">
                 <div class="flex items-start justify-between gap-2">
                   <div class="text-xs font-bold text-amber-300" id="popLanternAuthor">آرزوی یک همراه</div>
-                  <button id="closeLanternPopBtn" type="button" aria-label="بستن" class="text-slate-400 hover:text-white text-sm leading-none px-1">✕</button>
+                  <button id="closeLanternPopBtn" type="button" aria-label="بستن" class="text-slate-400 hover:text-white px-1"><i data-mg="close" data-mg-cls="mg-sm"></i></button>
                 </div>
                 <p id="popLanternText" class="text-sm text-amber-50 leading-7"></p>
                 <div class="flex items-center justify-between pt-1 border-t border-white/10">
                   <span id="popLanternTime" class="text-[11px] text-slate-400">شب یلدا</span>
                   <button id="heartLanternBtn" type="button" class="px-3 py-1 rounded-full bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 text-rose-200 text-xs font-semibold transition flex items-center gap-1">
-                    <span>❤️</span>
+                    <i data-mg="heart" data-mg-cls="mg-sm"></i>
                     <span>دلگرمی (<span id="popLanternHearts">۰</span>)</span>
                   </button>
                 </div>
@@ -771,7 +881,7 @@
           <!-- Release a New Lantern Form -->
           <div class="lg:col-span-4 persian-card rounded-2xl p-5 space-y-4">
             <h3 class="font-bold text-amber-200 text-base flex items-center gap-2">
-              <span aria-hidden="true">✨</span> فانوسِ خودت رو رها کن
+              <i data-mg="sparkle" data-mg-cls="mg-sm"></i> فانوسِ خودت رو رها کن
             </h3>
 
             <form id="lanternForm" class="space-y-3.5">
@@ -809,7 +919,7 @@
               </div>
 
               <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-l from-amber-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-white font-bold text-sm shadow-lg transition active:scale-95">
-                رها کردن فانوس در آسمان 🏮
+                <span class="mg-row">رها کردن فانوس در آسمان <i data-mg="lantern" data-mg-cls="mg-sm"></i></span>
               </button>
             </form>
           </div>
@@ -824,7 +934,7 @@
         <div class="persian-card-ruby rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="space-y-3 min-w-0">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/35 text-amber-200 text-xs font-semibold">
-              <span>🎁</span> سفره‌ی مهمان‌پذیرِ شبِ چله
+              <i data-mg="gift" data-mg-cls="mg-md"></i> سفره‌ی مهمان‌پذیرِ شبِ چله
             </div>
             <h2 id="hostBannerTitle" class="font-nastaliq text-xl sm:text-2xl text-amber-100 block">
               سفره‌ی یلدایِ میزبانِ خوش‌ذوق
@@ -837,21 +947,21 @@
           <!-- Role Switcher (Host vs Guest Preview) -->
           <div class="flex items-center gap-1.5 bg-black/35 p-1.5 rounded-xl border border-white/10 shrink-0 self-start lg:self-center">
             <button type="button" id="modeHostBtn" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition">
-              👑 نمای میزبان (ساخت لینک)
+              <span class="mg-row"><i data-mg="crown" data-mg-cls="mg-sm"></i> نمای میزبان (ساخت لینک)</span>
             </button>
             <button type="button" id="modeGuestBtn" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:bg-white/10 transition">
-              🎉 نمای مهمان (ارسال هدیه)
+              <span class="mg-row"><i data-mg="party" data-mg-cls="mg-sm"></i> نمای مهمان (ارسال هدیه)</span>
             </button>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <!-- Left / Top Panel: Host Link Builder OR Guest Gift Sender -->
-          <div class="lg:col-span-5 space-y-4">
+        <div class="max-w-2xl mx-auto w-full">
+          <!-- Host Link Builder OR Guest Gift Sender -->
+          <div class="space-y-4">
             <!-- HOST MODE PANEL -->
             <div id="hostSetupPanel" class="persian-card rounded-2xl p-5 space-y-4">
               <h3 class="font-bold text-amber-200 text-base flex items-center gap-2">
-                <span>🔗</span> لینکِ اختصاصیِ خودت رو بساز
+                <i data-mg="link" data-mg-cls="mg-md"></i> لینکِ اختصاصیِ خودت رو بساز
               </h3>
               <div class="space-y-3">
                 <div>
@@ -869,16 +979,16 @@
                   <div id="generatedLinkText" dir="ltr" class="text-xs text-slate-300 font-mono break-all select-all bg-black/40 p-2 rounded-lg border border-white/5"></div>
                   <div class="flex flex-wrap gap-2">
                     <button type="button" id="copyPersonalLinkBtn" class="flex-1 py-2 px-3 rounded-xl bg-gradient-to-l from-amber-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-white font-bold text-xs transition active:scale-95">
-                      📋 کپی لینک برای ارسال به دوستان
+                      <span class="mg-row"><i data-mg="copy" data-mg-cls="mg-sm"></i> کپی لینک برای ارسال به دوستان</span>
                     </button>
                     <button type="button" id="testAsGuestBtn" class="py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-amber-100 font-semibold text-xs transition">
-                      👀 تست به‌عنوان مهمان
+                      <span class="mg-row"><i data-mg="eye" data-mg-cls="mg-sm"></i> تست به‌عنوان مهمان</span>
                     </button>
                   </div>
                 </div>
 
                 <p class="text-[11px] text-slate-400 leading-relaxed">
-                  💡 وقتی دوستت لینک رو باز می‌کنه، اسم و پیام تو رو می‌بینه، هدیه‌ی انیمیشنی برات می‌فرسته و حتی می‌تونه «لینکِ هدیه‌دار» رو برات برگردونه تا روی میزش باز بشه!
+                  <i data-mg="bulb" data-mg-cls="mg-sm"></i> وقتی دوستت لینک رو باز می‌کنه، اسم و پیام تو رو می‌بینه، هدیه‌ی انیمیشنی برات می‌فرسته و حتی می‌تونه «لینکِ هدیه‌دار» رو برات برگردونه تا روی میزش باز بشه!
                 </p>
               </div>
             </div>
@@ -886,7 +996,7 @@
             <!-- GUEST MODE PANEL (SEND ANIMATED GIFT) -->
             <div id="guestSendPanel" class="hidden persian-card rounded-2xl p-5 space-y-4">
               <h3 class="font-bold text-rose-200 text-base flex items-center gap-2">
-                <span>🎁</span> یه هدیه‌ی انیمیشنی و پیام بفرست!
+                <i data-mg="gift" data-mg-cls="mg-md"></i> یه هدیه‌ی انیمیشنی و پیام بفرست!
               </h3>
               <form id="giftSendForm" class="space-y-3.5">
                 <div class="space-y-2">
@@ -894,7 +1004,7 @@
                     <label for="guestSenderInput" class="block text-xs font-medium text-slate-300">اسم تو (فرستنده):</label>
                     <label class="inline-flex items-center gap-1.5 text-xs text-amber-200 cursor-pointer select-none bg-amber-500/10 border border-amber-400/25 px-2.5 py-1 rounded-lg">
                       <input type="checkbox" id="guestAnonToggle" class="accent-amber-400" />
-                      <span>🎭 ارسال ناشناس</span>
+                      <span class="mg-row"><i data-mg="mask" data-mg-cls="mg-sm"></i> ارسال ناشناس</span>
                     </label>
                   </div>
                   <input id="guestSenderInput" type="text" maxlength="28" placeholder="مثلاً: رفیقِ قدیمی، مریم، امیر..." class="w-full rounded-xl bg-slate-900/80 border border-white/15 px-3 py-2 text-sm text-white focus:outline-none focus:border-rose-400 disabled:opacity-50" />
@@ -904,27 +1014,27 @@
                   <span class="block text-xs font-medium text-slate-300 mb-2">انتخاب هدیه‌ی انیمیشنی:</span>
                   <div class="grid grid-cols-3 gap-2" id="giftItemPicker">
                     <button type="button" data-gift="pomegranate" class="gift-opt-btn p-2.5 rounded-xl border-2 border-amber-300 bg-rose-600/25 text-center transition">
-                      <div class="text-2xl">🍎</div>
+                      <div class="flex justify-center"><i data-mg="pomegranate" data-mg-cls="mg-lg"></i></div>
                       <div class="text-[11px] font-semibold text-amber-100 mt-1">انار یاقوتی</div>
                     </button>
                     <button type="button" data-gift="watermelon" class="gift-opt-btn p-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-center transition">
-                      <div class="text-2xl">🍉</div>
+                      <div class="flex justify-center"><i data-mg="watermelon" data-mg-cls="mg-lg"></i></div>
                       <div class="text-[11px] font-semibold text-slate-200 mt-1">هندوانه شیرین</div>
                     </button>
                     <button type="button" data-gift="candle" class="gift-opt-btn p-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-center transition">
-                      <div class="text-2xl">🕯️</div>
+                      <div class="flex justify-center"><i data-mg="candle" data-mg-cls="mg-lg"></i></div>
                       <div class="text-[11px] font-semibold text-slate-200 mt-1">شمع آرزو</div>
                     </button>
                     <button type="button" data-gift="lantern" class="gift-opt-btn p-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-center transition">
-                      <div class="text-2xl">🏮</div>
+                      <div class="flex justify-center"><i data-mg="lantern" data-mg-cls="mg-lg"></i></div>
                       <div class="text-[11px] font-semibold text-slate-200 mt-1">فانوس طلایی</div>
                     </button>
                     <button type="button" data-gift="tea" class="gift-opt-btn p-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-center transition">
-                      <div class="text-2xl">☕</div>
+                      <div class="flex justify-center"><i data-mg="tea" data-mg-cls="mg-lg"></i></div>
                       <div class="text-[11px] font-semibold text-slate-200 mt-1">چای زعفرانی</div>
                     </button>
                     <button type="button" data-gift="box" class="gift-opt-btn p-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-center transition">
-                      <div class="text-2xl">🎁</div>
+                      <div class="flex justify-center"><i data-mg="gift" data-mg-cls="mg-lg"></i></div>
                       <div class="text-[11px] font-semibold text-slate-200 mt-1">جعبه سوپرایز</div>
                     </button>
                   </div>
@@ -940,14 +1050,14 @@
                   <div class="text-xs font-medium text-slate-300">پیوستِ اختیاری (عکس یا ویسِ یادگاری):</div>
                   <div class="flex flex-wrap gap-2">
                     <label class="cursor-pointer flex-1 min-w-[120px] py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-slate-200 font-semibold text-center transition">
-                      📷 افزودن عکس
+                      <span class="mg-row"><i data-mg="camera" data-mg-cls="mg-sm"></i> افزودن عکس</span>
                       <input type="file" id="giftPhotoInput" accept="image/*" class="hidden" />
                     </label>
                     <button type="button" id="giftRecordVoiceBtn" class="flex-1 min-w-[120px] py-2 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/35 text-xs text-rose-200 font-semibold transition">
-                      🎙️ ضبط ویس
+                      <span class="mg-row"><i data-mg="mic" data-mg-cls="mg-sm"></i> ضبط ویس</span>
                     </button>
                     <label class="cursor-pointer py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-slate-300 font-medium text-center transition" title="انتخاب فایل صوتی آماده">
-                      📎 فایل صوتی
+                      <span class="mg-row"><i data-mg="attach" data-mg-cls="mg-sm"></i> فایل صوتی</span>
                       <input type="file" id="giftVoiceFileInput" accept="audio/*" class="hidden" />
                     </label>
                   </div>
@@ -956,7 +1066,7 @@
                   <div id="giftMediaPreview" class="hidden space-y-2 bg-slate-950/60 p-2.5 rounded-xl border border-amber-400/20">
                     <div id="giftPhotoPreviewWrap" class="hidden relative">
                       <img id="giftPhotoPreviewImg" alt="پیش‌نمایش عکس پیوست" class="w-full max-h-40 object-cover rounded-lg border border-white/10" />
-                      <button type="button" id="clearGiftPhotoBtn" class="absolute top-1.5 left-1.5 w-6 h-6 rounded-full bg-black/75 text-white text-xs">✕</button>
+                      <button type="button" id="clearGiftPhotoBtn" class="absolute top-1.5 left-1.5 w-6 h-6 rounded-full bg-black/75 text-white flex items-center justify-center"><i data-mg="close" data-mg-cls="mg-sm"></i></button>
                     </div>
                     <div id="giftVoicePreviewWrap" class="hidden flex items-center gap-2">
                       <audio id="giftVoicePreviewAudio" controls class="w-full h-9"></audio>
@@ -966,28 +1076,9 @@
                 </div>
 
                 <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-l from-rose-600 to-amber-500 hover:from-rose-500 hover:to-amber-400 text-white font-bold text-sm shadow-lg transition active:scale-95">
-                  ارسال هدیه با انیمیشنِ ویژه ✨
+                  <span class="mg-row justify-center">ارسال هدیه با انیمیشنِ ویژه <i data-mg="sparkle" data-mg-cls="mg-sm"></i></span>
                 </button>
               </form>
-            </div>
-          </div>
-
-          <!-- Right Panel: Host's Received Gifts Table / Wall -->
-          <div class="lg:col-span-7 persian-card rounded-2xl p-5 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-              <div>
-                <h3 class="font-bold text-amber-200 text-base flex items-center gap-2">
-                  <span>✨</span> میزِ هدیه‌ها و یادگاری‌های دوستان
-                </h3>
-                <p class="text-[11px] text-slate-400 mt-0.5">روی هر هدیه کلیک کن تا انیمیشنِ اختصاصیش دوباره اجرا بشه!</p>
-              </div>
-              <span id="giftCountBadge" class="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/35 text-rose-200 text-xs font-semibold">
-                ۰ هدیه
-              </span>
-            </div>
-
-            <div id="giftsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <!-- Populated by JS -->
             </div>
           </div>
         </div>
@@ -1006,16 +1097,16 @@
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <span id="scene3dFoundBadge" class="px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 text-xs font-bold">
-              🔍 کشف‌شده: ۰ از ۸
+              <span class="mg-row"><i data-mg="search" data-mg-cls="mg-sm"></i> کشف‌شده: ۰ از ۸</span>
             </span>
             <button type="button" id="scene3dLaunchBtn" class="px-3.5 py-2 rounded-xl bg-gradient-to-l from-amber-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-white text-xs font-bold shadow transition active:scale-95">
-              🏮 پرتاب فانوس سه‌بعدی
+              <span class="mg-row"><i data-mg="lantern" data-mg-cls="mg-sm"></i> پرتاب فانوس سه‌بعدی</span>
             </button>
             <button type="button" id="scene3dAutoRotBtn" aria-pressed="true" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-amber-100 text-xs font-semibold transition">
-              🔄 چرخش خودکار: روشن
+              <span class="mg-row"><i data-mg="refresh" data-mg-cls="mg-sm"></i> چرخش خودکار: روشن</span>
             </button>
-            <button type="button" id="scene3dZoomInBtn" aria-label="بزرگ‌نمایی" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold">➕</button>
-            <button type="button" id="scene3dZoomOutBtn" aria-label="کوچک‌نمایی" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold">➖</button>
+            <button type="button" id="scene3dZoomInBtn" aria-label="بزرگ‌نمایی" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold"><i data-mg="plus" data-mg-cls="mg-sm"></i></button>
+            <button type="button" id="scene3dZoomOutBtn" aria-label="کوچک‌نمایی" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold"><i data-mg="minus" data-mg-cls="mg-sm"></i></button>
           </div>
         </div>
 
@@ -1029,10 +1120,10 @@
               <!-- Bottom Status Bar -->
               <div class="absolute bottom-2.5 inset-x-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-amber-100/90 pointer-events-none">
                 <span class="bg-black/70 backdrop-blur-sm px-3 py-1 rounded-full border border-amber-400/25">
-                  👆 روی آیتم‌ها بزن برای دانستنی • بکش برای چرخش ۳۶۰°
+                  <span class="mg-row"><i data-mg="pointer" data-mg-cls="mg-sm"></i> روی آیتم‌ها بزن برای دانستنی • بکش برای چرخش ۳۶۰°</span>
                 </span>
                 <span id="scene3dLanternCounter" class="bg-black/70 backdrop-blur-sm px-3 py-1 rounded-full border border-white/15">
-                  🏮 فانوس‌های سه‌بعدی: ۱۴
+                  <span class="mg-row"><i data-mg="lantern" data-mg-cls="mg-sm"></i> فانوس‌های سه‌بعدی: ۱۴</span>
                 </span>
               </div>
             </div>
@@ -1041,34 +1132,34 @@
             <div id="scene3dTriviaCard" class="hidden bg-[#0e1428] border border-amber-400/45 rounded-xl p-3.5 space-y-1.5">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-center gap-2">
-                  <span id="triviaEmoji" class="text-xl">🍎</span>
+                  <span id="triviaEmoji" class="inline-flex items-center"><i data-mg="pomegranate" data-mg-cls="mg-lg"></i></span>
                   <div>
                     <div id="triviaTag" class="text-[10px] font-bold text-rose-300">دانستنیِ شبِ یلدا</div>
                     <h3 id="triviaTitle" class="font-bold text-amber-200 text-sm">رازِ انارِ شبِ چله</h3>
                   </div>
                 </div>
-                <button type="button" id="closeTriviaBtn" aria-label="بستن" class="text-slate-400 hover:text-white text-sm px-1.5">✕</button>
+                <button type="button" id="closeTriviaBtn" aria-label="بستن" class="text-slate-400 hover:text-white px-1.5"><i data-mg="close" data-mg-cls="mg-sm"></i></button>
               </div>
               <p id="triviaBody" class="text-xs sm:text-sm text-slate-200 leading-7"></p>
             </div>
 
             <!-- Quick 3D Item Focus Pills -->
             <div class="flex flex-wrap items-center gap-1.5 pt-2.5 px-1" id="scene3dItemPills">
-              <button type="button" data-focus3d="pomegranate" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-rose-500/25 border border-white/10 text-amber-100 transition">🍎 انار</button>
-              <button type="button" data-focus3d="watermelon" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-emerald-500/25 border border-white/10 text-amber-100 transition">🍉 هندوانه</button>
-              <button type="button" data-focus3d="samovar" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/25 border border-white/10 text-amber-100 transition">🫖 سماور</button>
-              <button type="button" data-focus3d="tea" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/25 border border-white/10 text-amber-100 transition">☕ چای</button>
-              <button type="button" data-focus3d="ajil" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/25 border border-white/10 text-amber-100 transition">🥜 آجیل</button>
-              <button type="button" data-focus3d="hafez" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-blue-500/25 border border-white/10 text-amber-100 transition">📖 دیوان حافظ</button>
-              <button type="button" data-focus3d="candles" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/25 border border-white/10 text-amber-100 transition">🕯️ شمعدان</button>
-              <button type="button" data-focus3d="persimmon" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-orange-500/25 border border-white/10 text-amber-100 transition">🍊 خرمالو</button>
+              <button type="button" data-focus3d="pomegranate" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-rose-500/25 border border-white/10 text-amber-100 transition"><span class="mg-row"><i data-mg="pomegranate" data-mg-cls="mg-sm"></i> انار</span></button>
+              <button type="button" data-focus3d="watermelon" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-emerald-500/25 border border-white/10 text-amber-100 transition"><span class="mg-row"><i data-mg="watermelon" data-mg-cls="mg-sm"></i> هندوانه</span></button>
+              <button type="button" data-focus3d="samovar" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/25 border border-white/10 text-amber-100 transition"><span class="mg-row"><i data-mg="samovar" data-mg-cls="mg-sm"></i> سماور</span></button>
+              <button type="button" data-focus3d="tea" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/25 border border-white/10 text-amber-100 transition"><span class="mg-row"><i data-mg="tea" data-mg-cls="mg-sm"></i> چای</span></button>
+              <button type="button" data-focus3d="ajil" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/25 border border-white/10 text-amber-100 transition"><span class="mg-row"><i data-mg="ajil" data-mg-cls="mg-sm"></i> آجیل</span></button>
+              <button type="button" data-focus3d="hafez" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-blue-500/25 border border-white/10 text-amber-100 transition"><span class="mg-row"><i data-mg="book" data-mg-cls="mg-sm"></i> دیوان حافظ</span></button>
+              <button type="button" data-focus3d="candles" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-amber-500/25 border border-white/10 text-amber-100 transition"><span class="mg-row"><i data-mg="candle" data-mg-cls="mg-sm"></i> شمعدان</span></button>
+              <button type="button" data-focus3d="persimmon" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-orange-500/25 border border-white/10 text-amber-100 transition"><span class="mg-row"><i data-mg="persimmon" data-mg-cls="mg-sm"></i> خرمالو</span></button>
             </div>
           </div>
 
           <!-- Scrollytelling Story Chapters (Scroll Drives 3D Camera!) -->
           <div class="lg:col-span-4 space-y-5" id="scrollyChapters">
             <div class="story-chapter active-chapter persian-card rounded-2xl p-5 space-y-2 cursor-pointer" data-chapter="0">
-              <div class="text-[11px] font-bold text-amber-300">فصل ۱ • اسکرول کن و همراه شو 👇</div>
+              <div class="text-[11px] font-bold text-amber-300"><span class="mg-row">فصل ۱ • اسکرول کن و همراه شو <i data-mg="down" data-mg-cls="mg-sm"></i></span></div>
               <h3 class="font-display text-2xl text-amber-100">آغازِ بلندترین شبِ سال</h3>
               <p class="text-xs text-slate-300 leading-6">
                 در ایرانِ باستان، شبِ چله لحظه‌ی زایشِ دوباره‌ی خورشید (مهر) بود. خانواده‌ها زیر کرسیِ گرم جمع می‌شدند تا تاریکی را با نور، قصه و لبخند به صبح برسانند.
@@ -1160,23 +1251,23 @@
               <span class="block text-xs font-medium text-slate-300 mb-2">تزئیناتِ روی کارت:</span>
               <div class="flex flex-wrap gap-2">
                 <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs cursor-pointer">
-                  <input type="checkbox" id="chkStickerPomegranate" checked class="accent-rose-500" /> 🍎 انار و هندوانه
+                  <input type="checkbox" id="chkStickerPomegranate" checked class="accent-rose-500" /> <i data-mg="pomegranate" data-mg-cls="mg-sm"></i> انار و هندوانه
                 </label>
                 <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs cursor-pointer">
-                  <input type="checkbox" id="chkStickerStars" checked class="accent-amber-400" /> ✨ ستاره و برف
+                  <input type="checkbox" id="chkStickerStars" checked class="accent-amber-400" /> <i data-mg="star" data-mg-cls="mg-sm"></i> ستاره و برف
                 </label>
                 <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs cursor-pointer">
-                  <input type="checkbox" id="chkStickerFrame" checked class="accent-emerald-400" /> 🕌 قابِ سنتی
+                  <input type="checkbox" id="chkStickerFrame" checked class="accent-emerald-400" /> <i data-mg="mosque" data-mg-cls="mg-sm"></i> قابِ سنتی
                 </label>
               </div>
             </div>
 
             <div class="flex flex-wrap gap-2.5 pt-2">
               <button id="downloadCardBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-l from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold text-sm shadow-lg transition active:scale-95">
-                ⬇️ دانلود کارت (PNG)
+                <span class="mg-row justify-center"><i data-mg="download" data-mg-cls="mg-sm"></i> دانلود کارت (PNG)</span>
               </button>
               <button id="copyCardTextBtn" type="button" class="py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-amber-100 font-semibold text-sm transition">
-                📋 کپی متن
+                <span class="mg-row justify-center"><i data-mg="copy" data-mg-cls="mg-sm"></i> کپی متن</span>
               </button>
             </div>
           </div>
@@ -1198,7 +1289,7 @@
     <div id="musicPlayerBar" class="sticky bottom-3 z-40 max-w-4xl w-[94%] mx-auto mb-3 persian-card rounded-2xl px-3.5 py-2.5 border border-amber-400/30 shadow-2xl flex flex-wrap items-center justify-between gap-2.5">
       <div class="flex items-center gap-3 min-w-0 flex-1">
         <button id="musicPlayBtn" type="button" aria-label="پخش یا توقف موسیقی شب یلدا" class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-600 to-amber-500 hover:from-rose-500 hover:to-amber-400 text-white flex items-center justify-center text-base shadow-lg shrink-0 transition active:scale-95">
-          ▶️
+          <i data-mg="play" data-mg-cls="mg-sm"></i>
         </button>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
@@ -1216,20 +1307,20 @@
 
       <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
         <select id="musicTrackSelect" aria-label="انتخاب موسیقی پیش‌فرض" class="px-2.5 py-1.5 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border border-amber-400/30 text-[11px] sm:text-xs font-semibold text-amber-100 outline-none cursor-pointer max-w-[165px] sm:max-w-[205px] truncate">
-          <option value="0">🎵 شب طولانی (علی مولایی)</option>
-          <option value="1">🎻 Miguel Phonk (Violin)</option>
-          <option value="2">🎹 سنتور زنده یلدا</option>
+          <option value="0">شب طولانی (علی مولایی)</option>
+          <option value="1">Miguel Phonk (Violin)</option>
+          <option value="2">سنتور زنده یلدا</option>
         </select>
         <button id="musicNextBtn" type="button" title="آهنگ بعدی" aria-label="آهنگ بعدی" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-slate-200 transition">
-          ⏭️
+          <i data-mg="next" data-mg-cls="mg-sm"></i>
         </button>
         <label class="cursor-pointer px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-amber-400/30 text-[11px] font-semibold text-amber-200 transition flex items-center gap-1">
-          <span>➕</span>
+          <i data-mg="plus" data-mg-cls="mg-sm"></i>
           <span class="hidden sm:inline">آهنگ دلخواه</span>
           <input type="file" id="customAudioInput" accept="audio/*" class="hidden" />
         </label>
         <div class="hidden sm:flex items-center gap-1.5">
-          <span class="text-xs text-slate-400" aria-hidden="true">🔉</span>
+          <i data-mg="volume" data-mg-cls="mg-sm"></i>
           <input id="musicVolSlider" type="range" min="0" max="100" value="70" aria-label="میزان صدای موسیقی" class="w-16 accent-amber-400 cursor-pointer" />
         </div>
       </div>
@@ -1244,7 +1335,7 @@
         <a href="https://t.me/otaqe_pni" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:text-sky-200 font-semibold transition" dir="ltr">
           Telegram: @otaqe_pni
         </a>
-        <span>🍉🍎🕯️</span>
+        <span class="mg-cluster"><i data-mg="watermelon" data-mg-cls="mg-md"></i><i data-mg="pomegranate" data-mg-cls="mg-md"></i><i data-mg="candle" data-mg-cls="mg-md"></i></span>
       </div>
     </footer>
   </div>
@@ -1252,8 +1343,8 @@
   <!-- Full-Screen Animated Gift Celebration Overlay -->
   <div id="giftCelebrationOverlay" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="celebTitle">
     <div class="persian-card-ruby max-w-md w-full rounded-3xl p-6 sm:p-8 text-center space-y-4 relative overflow-hidden border-2 border-amber-400/50 shadow-2xl">
-      <button id="closeCelebBtn" type="button" aria-label="بستن" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm flex items-center justify-center">✕</button>
-      <div id="celebEmoji" class="gift-stage-emoji text-7xl py-2">🍎</div>
+      <button id="closeCelebBtn" type="button" aria-label="بستن" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center"><i data-mg="close" data-mg-cls="mg-sm"></i></button>
+      <div id="celebEmoji" class="gift-stage-emoji flex justify-center py-2"><i data-mg="pomegranate" data-mg-cls="mg-hero"></i></div>
       <div id="celebBadge" class="inline-block px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-bold">هدیه‌ی انیمیشنی شب یلدا</div>
       <h3 id="celebTitle" class="font-nastaliq text-lg sm:text-2xl text-amber-100 block">از طرفِ رفیقِ جان</h3>
       <p id="celebMessage" class="text-sm sm:text-base text-rose-50 leading-8 bg-black/25 rounded-2xl p-4 border border-white/10"></p>
@@ -1263,10 +1354,10 @@
       </div>
       <div class="flex flex-wrap gap-2 justify-center pt-1">
         <button id="copyGiftShareLinkBtn" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-amber-400/35 text-amber-100 text-xs font-semibold transition">
-          🔗 کپی لینکِ این هدیه
+          <span class="mg-row"><i data-mg="link" data-mg-cls="mg-sm"></i> کپی لینکِ این هدیه</span>
         </button>
         <button id="celebDoneBtn" type="button" class="px-5 py-2 rounded-xl bg-gradient-to-l from-amber-500 to-rose-600 text-white text-xs font-bold transition">
-          خیلی قشنگ بود! ✨
+          <span class="mg-row">خیلی قشنگ بود! <i data-mg="sparkle" data-mg-cls="mg-sm"></i></span>
         </button>
       </div>
     </div>
@@ -1277,6 +1368,86 @@
 
   <script>
     (() => {
+
+      // ============================================================
+      // CUSTOM MOTION-GRAPHIC SVG ICON SYSTEM
+      // ============================================================
+      const MG_ICONS = {
+        candle: `<svg viewBox="0 0 24 24" fill="none"><circle class="mg-halo" cx="12" cy="7.5" r="6" fill="#fbbf24" opacity="0.35"/><path class="mg-flicker" d="M12 2.2c1.9 2.4 3.2 4.1 3.2 5.9a3.2 3.2 0 1 1-6.4 0c0-1.8 1.3-3.5 3.2-5.9z" fill="#f59e0b"/><path class="mg-flicker" d="M12 4.9c.9 1.2 1.5 2 1.5 2.9a1.5 1.5 0 1 1-3 0c0-.9.6-1.7 1.5-2.9z" fill="#fef9c3"/><rect x="8.5" y="11" width="7" height="10.2" rx="1.8" fill="#fef3c7"/><path d="M10.5 11v3.2a1.1 1.1 0 1 0 2.2 0V11" fill="#fde68a"/><rect x="7" y="20" width="10" height="2" rx="1" fill="#b45309"/></svg>`,
+        book: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 6.5C9.8 5 6.4 4.8 3.2 5.8v12.5c3.2-1 6.6-.8 8.8.7V6.5z" fill="#0f766e" stroke="#f5b942" stroke-width="1.2"/><path d="M12 6.5c2.2-1.5 5.6-1.7 8.8-.7v12.5c-3.2-1-6.6-.8-8.8.7V6.5z" fill="#115e59" stroke="#f5b942" stroke-width="1.2"/><path class="mg-page" d="M12 7c2.1-1.3 4.8-1.4 7.3-.7v9.8c-2.5-.7-5.2-.6-7.3.7V7z" fill="#fffbeb" opacity="0.9"/><path class="mg-glint" d="M7.5 10.5l.7 1.4 1.4.7-1.4.7-.7 1.4-.7-1.4-1.4-.7 1.4-.7z" fill="#fde68a"/></svg>`,
+        pomegranate: `<svg viewBox="0 0 24 24" fill="none"><path d="M9.2 6.2L10 3.3l2 1.8 2-1.8.8 2.9z" fill="#9f1239" stroke="#fb7185" stroke-width="0.6" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="7.4" fill="#e11d48"/><circle cx="10.2" cy="11.2" r="5" fill="#f43f5e" opacity="0.45"/><circle class="mg-pulse" cx="9.6" cy="14.2" r="1.35" fill="#fda4af"/><circle class="mg-pulse-fast" cx="12.6" cy="15.4" r="1.2" fill="#ffe4e6"/><circle class="mg-glint" cx="14.3" cy="12" r="1.25" fill="#fde68a"/></svg>`,
+        watermelon: `<svg viewBox="0 0 24 24" fill="none"><g class="mg-sway"><path d="M3 10.5A9.5 9.5 0 0 0 21 10.5Z" fill="#059669"/><path d="M4.8 10.5A7.7 7.7 0 0 0 19.2 10.5Z" fill="#ecfdf5"/><path d="M6 10.5A6.5 6.5 0 0 0 18 10.5Z" fill="#f43f5e"/><circle cx="9.5" cy="12.6" r="0.9" fill="#0f172a"/><circle cx="12" cy="14.2" r="0.9" fill="#0f172a"/><circle cx="14.5" cy="12.6" r="0.9" fill="#0f172a"/><circle class="mg-glint" cx="11" cy="11.6" r="0.8" fill="#fecdd3"/></g></svg>`,
+        lantern: `<svg viewBox="0 0 24 24" fill="none"><g class="mg-sway"><line x1="12" y1="1.5" x2="12" y2="4.2" stroke="#f5b942" stroke-width="1.3"/><rect x="8.5" y="4" width="7" height="2" rx="1" fill="#d97706"/><path d="M7.2 6h9.6l1.3 5.8-1.8 6.4H7.7l-1.8-6.4L7.2 6z" fill="#b45309" stroke="#fde68a" stroke-width="1"/><ellipse class="mg-halo" cx="12" cy="12" rx="4.2" ry="5" fill="#fef08a"/><path class="mg-flicker" d="M12 8.7c1.4 1.6 2.1 2.7 2.1 3.8a2.1 2.1 0 1 1-4.2 0c0-1.1.7-2.2 2.1-3.8z" fill="#fffbeb"/><rect x="8.5" y="18" width="7" height="1.8" rx="0.9" fill="#d97706"/><line x1="12" y1="19.8" x2="12" y2="22.6" stroke="#fbbf24" stroke-width="1.4" stroke-linecap="round"/></g></svg>`,
+        tea: `<svg viewBox="0 0 24 24" fill="none"><path class="mg-steam-1" d="M9.5 7.5c0-1.6 1.5-2.1 1.5-3.6" stroke="#fef3c7" stroke-width="1.3" stroke-linecap="round"/><path class="mg-steam-2" d="M13.5 7.5c0-1.6 1.5-2.1 1.5-3.6" stroke="#fde68a" stroke-width="1.3" stroke-linecap="round"/><path d="M7.2 9.5h9.6l-1.4 4.2c-.3 1.1.4 2.1.8 3.2L15.4 19H8.6l-.8-2.1c.4-1.1 1.1-2.1.8-3.2L7.2 9.5z" fill="#f59e0b" fill-opacity="0.88" stroke="#fef3c7" stroke-width="1.1"/><path d="M16.5 11.4c2.4 0 2.6 4.2 0 4.5" stroke="#fef3c7" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="12" cy="19.8" rx="6.8" ry="1.6" fill="#be123c" stroke="#fde68a" stroke-width="0.9"/></svg>`,
+        samovar: `<svg viewBox="0 0 24 24" fill="none"><path class="mg-steam-1" d="M10.5 4.2c0-1.4 1.3-1.6 1.3-2.9" stroke="#fef3c7" stroke-width="1.1" stroke-linecap="round"/><path class="mg-steam-2" d="M13.5 4.4c0-1.4 1.2-1.6 1.2-2.8" stroke="#fde68a" stroke-width="1.1" stroke-linecap="round"/><circle cx="12" cy="6.2" r="2.1" fill="#e11d48" stroke="#fde68a" stroke-width="0.9"/><path d="M7.6 9.2h8.8l-.8 7.5H8.4l-.8-7.5z" fill="#f59e0b" stroke="#fef3c7" stroke-width="1"/><path d="M7.8 11.2c-2.2 0-2.4 3.4-.2 3.8M16.2 11.2c2.2 0 2.4 3.4.2 3.8" stroke="#fde68a" stroke-width="1.1" stroke-linecap="round"/><path d="M10.5 16.7h3l1 3.3h-5l1-3.3z" fill="#b45309"/><rect x="7.5" y="19.8" width="9" height="1.8" rx="0.9" fill="#fde68a"/></svg>`,
+        persimmon: `<svg viewBox="0 0 24 24" fill="none"><g class="mg-sway"><path d="M12 6.8c-1.8-2.2-4-2-4.6-.5 1.8.4 3.2.8 4.6.5zm0 0c1.8-2.2 4-2 4.6-.5-1.8.4-3.2.8-4.6.5z" fill="#10b981"/><ellipse cx="12" cy="14" rx="7.6" ry="6.2" fill="#f97316"/><ellipse cx="9.8" cy="12" rx="3.2" ry="2.2" fill="#fdba74" opacity="0.55"/><circle class="mg-glint" cx="14.2" cy="12.2" r="1" fill="#fef3c7"/></g></svg>`,
+        ajil: `<svg viewBox="0 0 24 24" fill="none"><ellipse cx="9" cy="11.2" rx="2.1" ry="1.5" fill="#d97706" transform="rotate(-15 9 11.2)"/><ellipse cx="12.5" cy="10.4" rx="2" ry="1.4" fill="#10b981"/><ellipse cx="15.4" cy="11.5" rx="2" ry="1.4" fill="#fde68a" transform="rotate(15 15.4 11.5)"/><circle class="mg-glint" cx="12" cy="9.2" r="0.9" fill="#fffbeb"/><path d="M4 12.2h16c-.6 4.8-3.8 7.6-8 7.6s-7.4-2.8-8-7.6z" fill="#b45309" stroke="#fde68a" stroke-width="1.2"/></svg>`,
+        gift: `<svg viewBox="0 0 24 24" fill="none"><rect x="4.5" y="10.8" width="15" height="10" rx="1.8" fill="#e11d48"/><rect x="10.8" y="10.8" width="2.4" height="10" fill="#fbbf24"/><g class="mg-bounce"><rect x="3.5" y="7.5" width="17" height="3.8" rx="1.2" fill="#be123c" stroke="#fde68a" stroke-width="0.9"/><rect x="10.8" y="7.5" width="2.4" height="3.8" fill="#fde68a"/><path d="M12 7.5C9.4 7.5 7.4 5.9 7.8 4.4c.5-1.5 3.1-.7 4.2 3.1zm0 0c2.6 0 4.6-1.6 4.2-3.1-.5-1.5-3.1-.7-4.2 3.1z" fill="#fbbf24"/></g></svg>`,
+        sparkle: `<svg viewBox="0 0 24 24" fill="none"><path class="mg-pulse" d="M11 2.5l1.9 6 6 1.9-6 1.9L11 18.3l-1.9-6-6-1.9 6-1.9L11 2.5z" fill="#fde68a"/><path class="mg-glint" d="M18.2 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="#fb7185"/></svg>`,
+        star: `<svg viewBox="0 0 24 24" fill="none"><g class="mg-spin-slow"><rect x="6" y="6" width="12" height="12" rx="1.2" fill="#f59e0b" fill-opacity="0.28" stroke="#fde68a" stroke-width="1.3"/><rect x="6" y="6" width="12" height="12" rx="1.2" transform="rotate(45 12 12)" fill="#fbbf24" fill-opacity="0.22" stroke="#f5b942" stroke-width="1.3"/></g><circle class="mg-pulse" cx="12" cy="12" r="2.4" fill="#fffbeb"/></svg>`,
+        snow: `<svg viewBox="0 0 24 24" fill="none"><g class="mg-spin-slow" stroke="#bae6fd" stroke-width="1.5" stroke-linecap="round"><line x1="12" y1="2.5" x2="12" y2="21.5"/><line x1="3.8" y1="7.2" x2="20.2" y2="16.8"/><line x1="20.2" y1="7.2" x2="3.8" y2="16.8"/><path d="M10 5l2 2 2-2M10 19l2-2 2 2" stroke="#e0f2fe" stroke-width="1.2"/></g></svg>`,
+        moon: `<svg viewBox="0 0 24 24" fill="none"><g class="mg-float"><path d="M18.6 15.2A7.6 7.6 0 0 1 8.8 5.4a8.2 8.2 0 1 0 9.8 9.8z" fill="#fde68a" stroke="#f59e0b" stroke-width="0.9"/><path class="mg-glint" d="M17.5 4.8l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="#fffbeb"/></g></svg>`,
+        flame: `<svg viewBox="0 0 24 24" fill="none"><circle class="mg-halo" cx="12" cy="13.5" r="7" fill="#f97316" opacity="0.28"/><path class="mg-flicker" d="M12.5 2.5c3 4 6.2 6.8 6.2 11a6.7 6.7 0 0 1-13.4 0c0-2.6 1.5-5.1 3.6-7.3.1 2.2 1.1 3.1 2.2 3.1 0-2.3.5-4.8 1.4-6.8z" fill="#e11d48"/><path class="mg-flicker" d="M12.2 9c1.8 2.2 3.2 3.8 3.2 6a3.4 3.4 0 0 1-6.8 0c0-2 1.4-3.8 3.6-6z" fill="#fde68a"/></svg>`,
+        heart: `<svg viewBox="0 0 24 24" fill="none"><circle class="mg-heart-ring" cx="12" cy="12" r="7.5" stroke="#fb7185" stroke-width="1.4"/><path class="mg-pulse" d="M12 19.6l-1.2-1C6.1 14.5 3.5 12 3.5 8.8A4.4 4.4 0 0 1 12 6.9a4.4 4.4 0 0 1 8.5 1.9c0 3.2-2.6 5.7-7.3 9.8l-1.2 1z" fill="#e11d48"/></svg>`,
+        crown: `<svg viewBox="0 0 24 24" fill="none"><g class="mg-bounce"><path d="M3.5 17.5L2.5 7.5l5.4 4.2L12 5.2l4.1 6.5 5.4-4.2-1 10H3.5z" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.1" stroke-linejoin="round"/><rect x="4" y="18.2" width="16" height="2.2" rx="1.1" fill="#fde68a"/><circle class="mg-glint" cx="12" cy="13.8" r="1.2" fill="#e11d48"/></g></svg>`,
+        dove: `<svg viewBox="0 0 24 24" fill="none"><g class="mg-float"><path class="mg-wing" d="M12 12.2C9.5 6.8 5.2 4.8 3.5 5.5c2 2.4 2.4 5 4.2 7.5" fill="#f1f5f9" stroke="#fde68a" stroke-width="0.9"/><path d="M6.8 14.2c3.2 4.2 9.4 4.2 12.7-1.6l2-.6-1.8-1.4c-1.8-.5-4.3.7-6.2 2.2-2.2-.8-4.8-.4-6.7 1.4z" fill="#fffbeb" stroke="#fde68a" stroke-width="0.8"/><circle cx="17.6" cy="11.2" r="0.7" fill="#0f172a"/></g></svg>`,
+        mosque: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5c-4 3.4-7 6-7 9.8V20h14v-6.7c0-3.8-3-6.4-7-9.8z" fill="#0f766e" fill-opacity="0.45" stroke="#fde68a" stroke-width="1.3"/><path d="M9.5 20v-4.2a2.5 2.5 0 0 1 5 0V20" stroke="#f5b942" stroke-width="1.2"/><circle class="mg-pulse" cx="12" cy="2.6" r="1.2" fill="#fde68a"/></svg>`,
+        palette: `<svg viewBox="0 0 24 24" fill="none"><g class="mg-sway"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.6 0 2.5-1 2.2-2.4-.3-1.4.4-2.5 1.8-2.5h1.5a3 3 0 0 0 3-3C20.5 7.4 16.7 3.5 12 3.5z" fill="#1e293b" stroke="#fde68a" stroke-width="1.2"/><circle class="mg-pulse" cx="8.2" cy="10.2" r="1.5" fill="#e11d48"/><circle class="mg-pulse-fast" cx="11.8" cy="7.8" r="1.4" fill="#fbbf24"/><circle cx="15.8" cy="9.6" r="1.4" fill="#10b981"/><circle cx="9.2" cy="14.6" r="1.3" fill="#38bdf8"/></g></svg>`,
+        globe: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.8" stroke="#fde68a" stroke-width="1.3" fill="#0ea5e9" fill-opacity="0.2"/><ellipse cx="12" cy="12" rx="4.2" ry="8.8" stroke="#bae6fd" stroke-width="1.1"/><line x1="3.4" y1="12" x2="20.6" y2="12" stroke="#bae6fd" stroke-width="1.1"/><g class="mg-spin-med"><circle cx="12" cy="3.2" r="1.5" fill="#fb7185"/></g></svg>`,
+        plane: `<svg viewBox="0 0 24 24" fill="none"><g class="mg-glide"><path d="M21 3.5L3 11l6.4 2.4L18.2 6.8l-5.7 8.4L16 20.5 21 3.5z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="0.9" stroke-linejoin="round"/></g></svg>`,
+        copy: `<svg viewBox="0 0 24 24" fill="none"><rect x="8.5" y="4.5" width="11" height="13" rx="2" fill="#f59e0b" fill-opacity="0.25" stroke="#fde68a" stroke-width="1.3"/><rect class="mg-float" x="4.5" y="7.5" width="11" height="12.5" rx="2" fill="#1e293b" stroke="#f5b942" stroke-width="1.3"/></svg>`,
+        link: `<svg viewBox="0 0 24 24" fill="none"><path class="mg-pulse" d="M10.2 13.8a4.2 4.2 0 0 0 6 0l2.4-2.4a4.2 4.2 0 0 0-6-6l-1.2 1.2" stroke="#fde68a" stroke-width="1.7" stroke-linecap="round"/><path d="M13.8 10.2a4.2 4.2 0 0 0-6 0l-2.4 2.4a4.2 4.2 0 0 0 6 6l1.2-1.2" stroke="#fb7185" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+        eye: `<svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12s3.7-6 9.5-6 9.5 6 9.5 6-3.7 6-9.5 6-9.5-6-9.5-6z" fill="#0f172a" stroke="#fde68a" stroke-width="1.3"/><circle class="mg-pulse" cx="12" cy="12" r="3" fill="#38bdf8"/><circle cx="12" cy="12" r="1.2" fill="#fffbeb"/></svg>`,
+        search: `<svg viewBox="0 0 24 24" fill="none"><g class="mg-float"><circle cx="10.8" cy="10.8" r="6.2" stroke="#fde68a" stroke-width="1.6" fill="#f59e0b" fill-opacity="0.16"/><line x1="15.4" y1="15.4" x2="20.2" y2="20.2" stroke="#fb7185" stroke-width="2" stroke-linecap="round"/></g></svg>`,
+        plus: `<svg viewBox="0 0 24 24" fill="none"><line x1="12" y1="5" x2="12" y2="19" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round"/><line x1="5" y1="12" x2="19" y2="12" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+        minus: `<svg viewBox="0 0 24 24" fill="none"><line x1="5" y1="12" x2="19" y2="12" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+        close: `<svg viewBox="0 0 24 24" fill="none"><line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+        refresh: `<svg viewBox="0 0 24 24" fill="none"><g class="mg-spin-slow" stroke="#fde68a" stroke-width="1.8" stroke-linecap="round"><path d="M19.5 11.5A7.5 7.5 0 0 0 6.8 6.8L4.8 8.8"/><path d="M4.5 12.5a7.5 7.5 0 0 0 12.7 4.7l2-2"/><polyline points="4.8 4.8 4.8 8.8 8.8 8.8" fill="none"/><polyline points="19.2 19.2 19.2 15.2 15.2 15.2" fill="none"/></g></svg>`,
+        download: `<svg viewBox="0 0 24 24" fill="none"><g class="mg-bob" stroke="#fffbeb" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="4.2" x2="12" y2="15"/><polyline points="7.5 11 12 15.4 16.5 11"/></g><path d="M5 18.5h14" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/></svg>`,
+        play: `<svg viewBox="0 0 24 24" fill="none"><path d="M7.5 5.5l11.5 6.5-11.5 6.5V5.5z" fill="#fffbeb" stroke="#fde68a" stroke-width="1" stroke-linejoin="round"/></svg>`,
+        pause: `<svg viewBox="0 0 24 24" fill="none"><rect x="6.5" y="5.5" width="4" height="13" rx="1.2" fill="#fffbeb"/><rect x="13.5" y="5.5" width="4" height="13" rx="1.2" fill="#fffbeb"/></svg>`,
+        stop: `<svg viewBox="0 0 24 24" fill="none"><rect class="mg-pulse-fast" x="6" y="6" width="12" height="12" rx="2.5" fill="#fb7185" stroke="#ffe4e6" stroke-width="1"/></svg>`,
+        next: `<svg viewBox="0 0 24 24" fill="none"><path d="M5.5 6l9.5 6-9.5 6V6z" fill="#fde68a"/><rect x="16.5" y="6" width="2.4" height="12" rx="1" fill="#f59e0b"/></svg>`,
+        volume: `<svg viewBox="0 0 24 24" fill="none"><path d="M4.5 9.5h3.8L13 5.5v13l-4.7-4H4.5z" fill="#fde68a"/><path class="mg-pulse" d="M16.2 8.8a4.6 4.6 0 0 1 0 6.4" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round"/><path class="mg-glint" d="M18.6 6.4a8 8 0 0 1 0 11.2" stroke="#fb7185" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+        music: `<svg viewBox="0 0 24 24" fill="none"><rect class="mg-bar-1" x="4.5" y="9" width="3.2" height="11" rx="1.5" fill="#fb7185"/><rect class="mg-bar-2" x="10.4" y="5" width="3.2" height="15" rx="1.5" fill="#fde68a"/><rect class="mg-bar-3" x="16.3" y="8" width="3.2" height="12" rx="1.5" fill="#10b981"/></svg>`,
+        violin: `<svg viewBox="0 0 24 24" fill="none"><g class="mg-sway"><path d="M14.5 4l5.5 5.5-2.6 2.6a3.5 3.5 0 0 1-1.3 5l-3.4 3.4a3.8 3.8 0 1 1-5.4-5.4l3.4-3.4a3.5 3.5 0 0 1 5-1.3L14.5 4z" fill="#b45309" stroke="#fde68a" stroke-width="1.1"/><line x1="6.5" y1="17.5" x2="18.2" y2="5.8" stroke="#fffbeb" stroke-width="1"/></g></svg>`,
+        santoor: `<svg viewBox="0 0 24 24" fill="none"><polygon points="5,8 19,8 22,18 2,18" fill="#92400e" stroke="#fde68a" stroke-width="1.2" stroke-linejoin="round"/><line x1="5.5" y1="11" x2="18.5" y2="11" stroke="#fef3c7" stroke-width="0.9"/><line x1="4.2" y1="13.8" x2="19.8" y2="13.8" stroke="#fef3c7" stroke-width="0.9"/><circle class="mg-glint" cx="12" cy="12.4" r="1.4" fill="#fb7185"/></svg>`,
+        mic: `<svg viewBox="0 0 24 24" fill="none"><rect x="9" y="4" width="6" height="10.2" rx="3" fill="#fb7185" stroke="#fde68a" stroke-width="1.1"/><path class="mg-pulse" d="M6 11.5a6 6 0 0 0 12 0" stroke="#fde68a" stroke-width="1.5" stroke-linecap="round"/><line x1="12" y1="17.5" x2="12" y2="20.5" stroke="#fde68a" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+        camera: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 8.5h3.5l1.6-2.5h5.8l1.6 2.5H20a1.8 1.8 0 0 1 1.8 1.8v8a1.8 1.8 0 0 1-1.8 1.8H4a1.8 1.8 0 0 1-1.8-1.8v-8A1.8 1.8 0 0 1 4 8.5z" fill="#1e293b" stroke="#fde68a" stroke-width="1.2"/><circle class="mg-pulse" cx="12" cy="14" r="3.4" stroke="#38bdf8" stroke-width="1.6" fill="#0ea5e9" fill-opacity="0.25"/></svg>`,
+        attach: `<svg viewBox="0 0 24 24" fill="none"><path class="mg-sway" d="M16.8 8.2l-6.9 6.9a2.5 2.5 0 1 1-3.5-3.5l7.4-7.4a4.2 4.2 0 1 1 5.9 5.9l-7.8 7.8a5.8 5.8 0 0 1-8.2-8.2" stroke="#fde68a" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+        mask: `<svg viewBox="0 0 24 24" fill="none"><g class="mg-sway"><path d="M3 9c2.5 2.2 6 2.2 9 0 3 2.2 6.5 2.2 9 0-.4 6-3.8 10.5-9 10.5S3.4 15 3 9z" fill="#312e81" stroke="#fde68a" stroke-width="1.2"/><ellipse class="mg-pulse" cx="8.5" cy="12.5" rx="2.1" ry="1.1" fill="#fde68a"/><ellipse class="mg-pulse" cx="15.5" cy="12.5" rx="2.1" ry="1.1" fill="#fde68a"/></g></svg>`,
+        gamepad: `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="8" width="18" height="9" rx="4.5" fill="#881337" stroke="#fde68a" stroke-width="1.2"/><path d="M7.5 11v3M6 12.5h3" stroke="#fffbeb" stroke-width="1.5" stroke-linecap="round"/><circle class="mg-pulse" cx="16" cy="11.5" r="1.1" fill="#fde68a"/><circle class="mg-pulse-fast" cx="17.8" cy="13.5" r="1.1" fill="#10b981"/></svg>`,
+        bulb: `<svg viewBox="0 0 24 24" fill="none"><circle class="mg-halo" cx="12" cy="9.5" r="6" fill="#fde68a" opacity="0.28"/><path class="mg-pulse" d="M12 3.8a5.6 5.6 0 0 0-3.4 10c.7.6 1 1.4 1 2.2h4.8c0-.8.3-1.6 1-2.2A5.6 5.6 0 0 0 12 3.8z" fill="#fbbf24"/><rect x="9.6" y="17.2" width="4.8" height="2.4" rx="1" fill="#cbd5e1"/></svg>`,
+        party: `<svg viewBox="0 0 24 24" fill="none"><path d="M4.5 19.5l4.2-11.2 7 7-11.2 4.2z" fill="#e11d48" stroke="#fde68a" stroke-width="1.1" stroke-linejoin="round"/><circle class="mg-pulse" cx="16" cy="5.5" r="1.4" fill="#fde68a"/><circle class="mg-glint" cx="19.5" cy="9.2" r="1.3" fill="#10b981"/><path class="mg-float" d="M11.5 4.2c1.2 1.2 1.2 2.4 0 3.6" stroke="#38bdf8" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+        pointer: `<svg viewBox="0 0 24 24" fill="none"><circle class="mg-heart-ring" cx="11" cy="8.5" r="4.2" stroke="#fde68a" stroke-width="1.2"/><path class="mg-bob" d="M11 8.5v8l2.8-2.2 2.2 4.2 1.8-.9-2.2-4.1 3.4-.5L11 8.5z" fill="#fde68a" stroke="#92400e" stroke-width="0.7" stroke-linejoin="round"/></svg>`,
+        down: `<svg viewBox="0 0 24 24" fill="none"><g class="mg-bob" stroke="#fde68a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="4.5" x2="12" y2="17"/><polyline points="7 12.5 12 17.5 17 12.5"/></g></svg>`,
+        cloud: `<svg viewBox="0 0 24 24" fill="none"><path class="mg-float" d="M7.5 17.5h9.5a3.8 3.8 0 0 0 .4-7.6A5.2 5.2 0 0 0 7.2 8.7 4.4 4.4 0 0 0 7.5 17.5z" fill="#38bdf8" fill-opacity="0.32" stroke="#bae6fd" stroke-width="1.3"/></svg>`,
+        headphones: `<svg viewBox="0 0 24 24" fill="none"><path d="M5 13a7 7 0 0 1 14 0" stroke="#fde68a" stroke-width="1.7" stroke-linecap="round"/><rect class="mg-pulse" x="4" y="12.5" width="3.4" height="6.2" rx="1.4" fill="#fb7185"/><rect class="mg-pulse" x="16.6" y="12.5" width="3.4" height="6.2" rx="1.4" fill="#fb7185"/></svg>`
+      };
+
+      function escHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function mgIcon(name, extraClass = '') {
+        const svg = MG_ICONS[name] || MG_ICONS.sparkle;
+        return `<span class="mg-ico ${extraClass}" aria-hidden="true">${svg}</span>`;
+      }
+
+      function hydrateMgIcons(root = document) {
+        root.querySelectorAll('[data-mg]').forEach(el => {
+          const name = el.getAttribute('data-mg');
+          const cls = el.getAttribute('data-mg-cls') || '';
+          el.outerHTML = mgIcon(name, cls);
+        });
+      }
+      hydrateMgIcons(document);
+
       'use strict';
 
       // ============================================================
@@ -1331,10 +1502,10 @@
       }
 
       const toastContainer = document.getElementById('toastContainer');
-      function showToast(message) {
+      function showToast(message, iconName = 'sparkle') {
         const el = document.createElement('div');
-        el.className = 'toast-item';
-        el.textContent = message;
+        el.className = 'toast-item mg-row justify-center';
+        el.innerHTML = `${iconName ? mgIcon(iconName, 'mg-sm') : ''}<span>${escHtml(message)}</span>`;
         toastContainer.appendChild(el);
         setTimeout(() => {
           el.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
@@ -1660,18 +1831,19 @@
       const korsiImg = document.getElementById('korsiImg');
       const korsiHint = document.getElementById('korsiHint');
       const HOTSPOT_HINTS = {
-        hsCandles: '🕯️ شمع‌های کرسی — کلیک برای روشن یا خاموش کردن نور شمع',
-        hsSamovar: '🫖 سماور برنجی — کلیک برای ریختن یک استکان چای داغ زعفرانی',
-        hsPomegranate: '🍎 سینی انار — کلیک برای پاشیدن دانه‌های یاقوتی انار',
-        hsHafez: '📖 دیوان حافظ — کلیک برای نیت کردن و گشودن فال امشب',
-        hsWindow: '🏮 پنجره ارسی برفی — کلیک برای فرستادن فانوس آرزو در آسمان'
+        hsCandles: { icon: 'candle', text: 'شمع‌های کرسی — کلیک برای روشن یا خاموش کردن نور شمع' },
+        hsSamovar: { icon: 'samovar', text: 'سماور برنجی — کلیک برای ریختن یک استکان چای داغ زعفرانی' },
+        hsPomegranate: { icon: 'pomegranate', text: 'سینی انار — کلیک برای پاشیدن دانه‌های یاقوتی انار' },
+        hsHafez: { icon: 'book', text: 'دیوان حافظ — کلیک برای نیت کردن و گشودن فال امشب' },
+        hsWindow: { icon: 'lantern', text: 'پنجره ارسی برفی — کلیک برای فرستادن فانوس آرزو در آسمان' }
       };
-      Object.entries(HOTSPOT_HINTS).forEach(([id, txt]) => {
+      Object.entries(HOTSPOT_HINTS).forEach(([id, h]) => {
         const el = document.getElementById(id);
         if (!el) return;
-        el.addEventListener('mouseenter', () => { korsiHint.textContent = txt; });
-        el.addEventListener('focus', () => { korsiHint.textContent = txt; });
-        el.addEventListener('mouseleave', () => { korsiHint.textContent = '💡 روی نقاط درخشان سفره کلیک کن!'; });
+        const paint = (ic, tx) => { korsiHint.innerHTML = `<span class="mg-row">${mgIcon(ic, 'mg-sm')} ${escHtml(tx)}</span>`; };
+        el.addEventListener('mouseenter', () => paint(h.icon, h.text));
+        el.addEventListener('focus', () => paint(h.icon, h.text));
+        el.addEventListener('mouseleave', () => paint('bulb', 'روی نقاط درخشان سفره کلیک کن!'));
       });
 
       function addWarmth(delta, reason) {
@@ -1682,12 +1854,12 @@
 
         if (warmth >= 100 && !maxWarmthCelebrated) {
           maxWarmthCelebrated = true;
-          warmthStatusText.textContent = '🎉 محفل یلدای تو به اوجِ گرما و صمیمیت رسید! شبِ چله‌ات پرنور و جاودانه!';
+          warmthStatusText.innerHTML = `<span class="mg-row">${mgIcon('party', 'mg-sm')} محفل یلدای تو به اوجِ گرما و صمیمیت رسید! شبِ چله‌ات پرنور و جاودانه!</span>`;
           playArpeggio([0, 2, 4, 6, 7, 9, 10]);
           spawnSparks(window.innerWidth * 0.5, window.innerHeight * 0.35, 45);
-          showToast('🔥 گرمای کرسی به ۱۰۰٪ رسید! شب یلدات طلایی شد!');
+          showToast('گرمای کرسی به ۱۰۰٪ رسید! شب یلدات طلایی شد!', 'flame');
         } else if (reason) {
-          warmthStatusText.textContent = reason;
+          warmthStatusText.innerHTML = reason;
         }
       }
 
@@ -1700,31 +1872,31 @@
         if (candlesLit) {
           spawnSparks(rect.left + 20, rect.top + 20, 16, ['#fde68a', '#f59e0b', '#fb923c']);
           playArpeggio([4, 7]);
-          addWarmth(12, '🕯️ شمع‌های کرسی روشن شدند و نور گرمی در اتاق پیچید.');
-          showToast('🕯️ شمع‌های یلدا روشن شدند!');
+          addWarmth(12, `<span class="mg-row">${mgIcon('candle', 'mg-sm')} شمع‌های کرسی روشن شدند و نور گرمی در اتاق پیچید.</span>`);
+          showToast('شمع‌های یلدا روشن شدند!', 'candle');
         } else {
           playSantoorNote(PERSIAN_SCALE[0], 0.4, 0.08);
-          addWarmth(-10, '🌙 اتاق کمی تاریک‌تر و دنج‌تر شد؛ هر وقت خواستی دوباره شمع رو روشن کن.');
+          addWarmth(-10, `<span class="mg-row">${mgIcon('moon', 'mg-sm')} اتاق کمی تاریک‌تر و دنج‌تر شد؛ هر وقت خواستی دوباره شمع رو روشن کن.</span>`);
           showToast('شمع‌ها خاموش شدند.');
         }
       });
 
       document.getElementById('hsSamovar').addEventListener('click', (e) => {
         teaCount += 1;
-        teaCounterBadge.textContent = `☕ چای‌های نوشیده‌شده: ${toFa(teaCount)}`;
+        teaCounterBadge.innerHTML = `<span class="mg-row">${mgIcon('tea', 'mg-sm')} چای‌های نوشیده‌شده: ${toFa(teaCount)}</span>`;
         const rect = e.currentTarget.getBoundingClientRect();
         spawnSparks(rect.left + 20, rect.top + 20, 14, ['#f59e0b', '#fcd34d', '#ffffff']);
         playArpeggio([2, 4, 5]);
-        addWarmth(10, '🫖 بوی هل و زعفرانِ چایِ تازه‌دمِ سماور همه‌ی خونه رو پر کرد!');
-        showToast('☕ نوشِ جان! یک استکان چای داغ زعفرانی مهمان کرسی شدی.');
+        addWarmth(10, `<span class="mg-row">${mgIcon('samovar', 'mg-sm')} بوی هل و زعفرانِ چایِ تازه‌دمِ سماور همه‌ی خونه رو پر کرد!</span>`);
+        showToast('نوشِ جان! یک استکان چای داغ زعفرانی مهمان کرسی شدی.', 'tea');
       });
 
       document.getElementById('hsPomegranate').addEventListener('click', (e) => {
         const rect = e.currentTarget.getBoundingClientRect();
         spawnSparks(rect.left + 20, rect.top + 20, 26, ['#e11d48', '#be123c', '#fda4af', '#f5b942']);
         playArpeggio([0, 3, 4, 7]);
-        addWarmth(10, '🍎 دانه‌های یاقوتی انار روی سفره درخشیدند!');
-        showToast('🍎 دانه‌های انار جادویی پاشید! بریم سراغ بازی انار؟');
+        addWarmth(10, `<span class="mg-row">${mgIcon('pomegranate', 'mg-sm')} دانه‌های یاقوتی انار روی سفره درخشیدند!</span>`);
+        showToast('دانه‌های انار جادویی پاشید! بریم سراغ بازی انار؟', 'pomegranate');
       });
 
       document.getElementById('hsHafez').addEventListener('click', () => {
@@ -1755,8 +1927,8 @@
         const rect = e.currentTarget.getBoundingClientRect();
         spawnSparks(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
         playArpeggio([0, 2, 4, 7, 9]);
-        addWarmth(12, '✨ یک موج حسِ خوب و انرژی مثبت به محفل یلدا اضافه شد!');
-        showToast('✨ یه حسِ خوبِ یلدایی نثارِ دلت!');
+        addWarmth(12, `<span class="mg-row">${mgIcon('sparkle', 'mg-sm')} یک موج حسِ خوب و انرژی مثبت به محفل یلدا اضافه شد!</span>`);
+        showToast('یه حسِ خوبِ یلدایی نثارِ دلت!', 'sparkle');
       });
 
       // Live Solstice / Yalda Countdown
@@ -1950,8 +2122,8 @@
         playArpeggio([0, 2, 4, 6, 7]);
         spawnSparks(window.innerWidth * 0.5, window.innerHeight * 0.4, 24, ['#f5b942', '#fde68a', '#e11d48']);
         renderHafez(next, true);
-        addWarmth(12, '📖 دیوان حافظ گشوده شد و عطرِ شعرِ شیراز در فضا پیچید.');
-        showToast('✨ فالِ حافظِ تو آمد!');
+        addWarmth(12, `<span class="mg-row">${mgIcon('book', 'mg-sm')} دیوان حافظ گشوده شد و عطرِ شعرِ شیراز در فضا پیچید.</span>`);
+        showToast('فالِ حافظِ تو آمد!', 'sparkle');
       }
 
       document.getElementById('openHafezBtn').addEventListener('click', drawNewHafez);
@@ -1967,8 +2139,8 @@
 
       document.getElementById('copyHafezBtn').addEventListener('click', () => {
         const versesText = currentGhazal.verses.map(([a, b]) => `${a} / ${b}`).join('\n');
-        const full = `📖 فال حافظ شب یلدا (${currentGhazal.num})\n\n${versesText}\n\n🌟 تعبیر:\n${currentGhazal.meaning}`;
-        copyToClipboard(full, '📋 متن فال حافظ کپی شد!');
+        const full = `فال حافظ شب یلدا (${currentGhazal.num})\n\n${versesText}\n\nتعبیر:\n${currentGhazal.meaning}`;
+        copyToClipboard(full, 'متن فال حافظ کپی شد!');
       });
 
       renderHafez(HAFEZ_GHAZALS[0], false);
@@ -2161,10 +2333,16 @@
           gCtx.arc(0, -4, 18, 0, Math.PI * 2);
           gCtx.arc(14, 4, 13, 0, Math.PI * 2);
           gCtx.fill();
-          gCtx.fillStyle = '#cbd5e1';
-          gCtx.font = 'bold 14px Vazirmatn, sans-serif';
-          gCtx.textAlign = 'center';
-          gCtx.fillText('❄️', 0, 8);
+          gCtx.strokeStyle = '#e0f2fe';
+          gCtx.lineWidth = 1.6;
+          gCtx.lineCap = 'round';
+          for (let k = 0; k < 3; k++) {
+            const a = (k * Math.PI) / 3;
+            gCtx.beginPath();
+            gCtx.moveTo(Math.cos(a) * -6, 3 + Math.sin(a) * -6);
+            gCtx.lineTo(Math.cos(a) * 6, 3 + Math.sin(a) * 6);
+            gCtx.stroke();
+          }
         }
 
         gCtx.restore();
@@ -2281,7 +2459,7 @@
               gameState.timeLeft = Math.max(1, gameState.timeLeft - 2);
               gameState.combo = 1;
               burstGameParticles(it.x, it.y, ['#94a3b8', '#cbd5e1', '#e2e8f0'], 16);
-              addPopup(it.x, it.y, '-۱۵ و ۲- ثانیه ❄️', '#f87171');
+              addPopup(it.x, it.y, '-۱۵ و -۲ ثانیه', '#f87171');
               playMissSound();
             } else {
               const base = it.type === 'lantern' ? 30 : it.type === 'watermelon' ? 15 : 10;
@@ -2346,17 +2524,17 @@
         gamePauseBtn.disabled = true;
 
         let rankTitle = 'همراهِ خوش‌ذوقِ یلدا';
-        let emoji = '🍎✨';
-        if (gameState.score >= 750) { rankTitle = 'سلطانِ انارِ شبِ چله! 👑'; emoji = '👑🍎🏮'; }
-        else if (gameState.score >= 400) { rankTitle = 'استادِ سفره‌ی یلدا! 🌟'; emoji = '🌟🍉🍎'; }
+        let emojiHtml = `${mgIcon('pomegranate', 'mg-xl')}${mgIcon('sparkle', 'mg-xl')}`;
+        if (gameState.score >= 750) { rankTitle = 'سلطانِ انارِ شبِ چله!'; emojiHtml = `${mgIcon('crown', 'mg-xl')}${mgIcon('pomegranate', 'mg-xl')}${mgIcon('lantern', 'mg-xl')}`; }
+        else if (gameState.score >= 400) { rankTitle = 'استادِ سفره‌ی یلدا!'; emojiHtml = `${mgIcon('star', 'mg-xl')}${mgIcon('watermelon', 'mg-xl')}${mgIcon('pomegranate', 'mg-xl')}`; }
 
-        gameOverlayEmoji.textContent = emoji;
+        gameOverlayEmoji.innerHTML = emojiHtml;
         gameOverlayTitle.textContent = `${rankTitle} — امتیاز: ${toFa(gameState.score)}`;
         gameOverlayDesc.textContent = `عالی بود! بهترین رکوردِ ثبت‌شده‌ات تا الان ${toFa(gameState.best)} امتیازه. می‌خوای یه دست دیگه رکوردت رو بشکنی؟`;
-        gameStartMainBtn.textContent = 'بازیِ دوباره 🔄';
+        gameStartMainBtn.innerHTML = `<span class="mg-row">بازیِ دوباره ${mgIcon('refresh', 'mg-sm')}</span>`;
         gameOverlay.classList.remove('hidden');
 
-        addWarmth(18, '🍎 بازی انار جادویی حال‌وهوای محفل رو حسابی گرم کرد!');
+        addWarmth(18, `<span class="mg-row">${mgIcon('pomegranate', 'mg-sm')} بازی انار جادویی حال‌وهوای محفل رو حسابی گرم کرد!</span>`);
         playArpeggio([0, 2, 4, 7, 10]);
       }
 
@@ -2376,7 +2554,7 @@
 
         gameOverlay.classList.add('hidden');
         gamePauseBtn.disabled = false;
-        gamePauseBtn.textContent = '⏸️ توقف';
+        gamePauseBtn.innerHTML = `<span class="mg-row">${mgIcon('pause', 'mg-sm')} توقف</span>`;
         updateGameHud();
 
         spawnGameItem();
@@ -2397,7 +2575,7 @@
       function toggleGamePause(forcePause) {
         if (!gameState.running) return;
         gameState.paused = typeof forcePause === 'boolean' ? forcePause : !gameState.paused;
-        gamePauseBtn.textContent = gameState.paused ? '▶️ ادامه' : '⏸️ توقف';
+        gamePauseBtn.innerHTML = gameState.paused ? `<span class="mg-row">${mgIcon('play', 'mg-sm')} ادامه</span>` : `<span class="mg-row">${mgIcon('pause', 'mg-sm')} توقف</span>`;
         if (!gameState.paused) {
           gameState.lastTs = performance.now();
           gameState.rafId = requestAnimationFrame(gameLoop);
@@ -2432,18 +2610,10 @@
         emerald: { core: '#d1fae5', mid: '#10b981', edge: '#065f46', glow: 'rgba(16, 185, 129, 0.55)' }
       };
 
-      const SEED_WISHES = [
-        { id: 'w1', author: 'نسترن', text: 'آرزو می‌کنم صدای خنده‌ی خانواده‌ام همیشه تو خونه بپیچه و هیچ‌وقت کم نشه.', color: 'ruby', hearts: 14, time: 'امشب' },
-        { id: 'w2', author: 'آرش', text: 'امیدوارم این زمستون سالِ رسیدن به رویاهای بزرگ و پروژه‌های خفن باشه!', color: 'gold', hearts: 19, time: 'امشب' },
-        { id: 'w3', author: 'مهسا', text: 'برای همه‌ی آدم‌های مهربون دنیا دلِ آروم و تنِ سالم می‌خوام.', color: 'teal', hearts: 23, time: 'امشب' },
-        { id: 'w4', author: 'کیان', text: 'یه سفرِ برفی با رفیق‌های صمیمی و کلی خاطره‌ی جدید تو راه باشه.', color: 'emerald', hearts: 11, time: 'امشب' },
-        { id: 'w5', author: 'سارا', text: 'بلندترین شبِ سال می‌گذره و روزهای روشن‌تر میان؛ به نور ایمان دارم.', color: 'gold', hearts: 27, time: 'امشب' },
-        { id: 'w6', author: 'پویا', text: 'همیشه چای‌مون داغ، دل‌مون گرم و جیب‌مون پر برکت باشه!', color: 'ruby', hearts: 16, time: 'امشب' },
-        { id: 'w7', author: 'نگار', text: 'آرزو می‌کنم هر کی امشب یه غصه‌ای تو دلش داره، فردا با یه خبرِ خوب بیدار شه.', color: 'teal', hearts: 31, time: 'امشب' }
-      ];
-
-      let wishes = safeStorageGet('yalda_wishes_v1', SEED_WISHES);
-      if (!Array.isArray(wishes) || wishes.length === 0) wishes = SEED_WISHES.slice();
+      const SEED_WISHES = [];
+      let wishes = safeStorageGet('yalda_wishes_v1', []);
+      if (!Array.isArray(wishes)) wishes = [];
+      wishes = wishes.filter(w => w && !['w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7'].includes(w.id));
 
       let lW = 600, lH = 440;
       let lanternNodes = [];
@@ -2511,6 +2681,15 @@
         lCtx.closePath();
         lCtx.fill();
 
+        if (lanternNodes.length === 0) {
+          lCtx.save();
+          lCtx.fillStyle = 'rgba(253, 230, 138, 0.72)';
+          lCtx.font = '600 15px Vazirmatn, sans-serif';
+          lCtx.textAlign = 'center';
+          lCtx.fillText('هنوز فانوسی رها نشده — اولین آرزو را تو بسپار', lW / 2, lH / 2 - 12);
+          lCtx.restore();
+        }
+
         // Floating lanterns
         for (let i = 0; i < lanternNodes.length; i++) {
           const n = lanternNodes[i];
@@ -2573,7 +2752,7 @@
 
       function showLanternPopover(wish) {
         selectedLanternId = wish.id;
-        popLanternAuthor.textContent = `🏮 آرزوی ${wish.author || 'یک همراهِ یلدایی'}`;
+        popLanternAuthor.innerHTML = `<span class="mg-row">${mgIcon('lantern', 'mg-sm')} آرزوی ${escHtml(wish.author || 'یک همراهِ یلدایی')}</span>`;
         popLanternText.textContent = wish.text;
         popLanternTime.textContent = wish.time || 'شب یلدا';
         popLanternHearts.textContent = toFa(wish.hearts || 0);
@@ -2611,7 +2790,7 @@
         popLanternHearts.textContent = toFa(w.hearts);
         safeStorageSet('yalda_wishes_v1', wishes);
         playSantoorNote(PERSIAN_SCALE[7], 0.5, 0.11);
-        showToast('❤️ نور و دلگرمیت به این فانوس رسید!');
+        showToast('نور و دلگرمیت به این فانوس رسید!', 'heart');
       });
 
       document.querySelectorAll('.lantern-color-opt').forEach(btn => {
@@ -2656,8 +2835,8 @@
         document.getElementById('wishTextInput').value = '';
         showLanternPopover(newWish);
         playArpeggio([0, 2, 4, 7, 9]);
-        addWarmth(15, '🏮 فانوسِ آرزوی تو در آسمانِ شبِ چله به پرواز درآمد!');
-        showToast('✨ فانوسِ آرزوت با موفقیت تو آسمون رها شد!');
+        addWarmth(15, `<span class="mg-row">${mgIcon('lantern', 'mg-sm')} فانوسِ آرزوی تو در آسمانِ شبِ چله به پرواز درآمد!</span>`);
+        showToast('فانوسِ آرزوت با موفقیت تو آسمون رها شد!', 'sparkle');
       });
 
       // ============================================================
@@ -2763,12 +2942,51 @@
 
         // Decorative Pomegranate & Watermelon Corners
         if (chkStickerPomegranate.checked) {
-          pCtx.font = '56px serif';
-          pCtx.textAlign = 'center';
-          pCtx.fillText('🍎', 110, 130);
-          pCtx.fillText('🍉', W - 110, 130);
-          pCtx.fillText('🕯️', 110, H - 82);
-          pCtx.fillText('🏮', W - 110, H - 82);
+          // Vector pomegranate (top-left)
+          pCtx.save();
+          pCtx.translate(110, 118);
+          pCtx.fillStyle = '#9f1239';
+          pCtx.beginPath(); pCtx.moveTo(-10, -22); pCtx.lineTo(-6, -32); pCtx.lineTo(0, -25); pCtx.lineTo(6, -32); pCtx.lineTo(10, -22); pCtx.closePath(); pCtx.fill();
+          const pg = pCtx.createRadialGradient(-8, -8, 4, 0, 0, 26);
+          pg.addColorStop(0, '#fb7185'); pg.addColorStop(0.55, '#e11d48'); pg.addColorStop(1, '#881337');
+          pCtx.fillStyle = pg; pCtx.beginPath(); pCtx.arc(0, 0, 24, 0, Math.PI * 2); pCtx.fill();
+          pCtx.fillStyle = '#fde68a'; pCtx.beginPath(); pCtx.arc(-8, -8, 4, 0, Math.PI * 2); pCtx.fill();
+          pCtx.restore();
+
+          // Vector watermelon wedge (top-right)
+          pCtx.save();
+          pCtx.translate(W - 110, 114);
+          pCtx.rotate(0.18);
+          pCtx.fillStyle = '#059669'; pCtx.beginPath(); pCtx.arc(0, 0, 28, 0, Math.PI); pCtx.closePath(); pCtx.fill();
+          pCtx.fillStyle = '#ecfdf5'; pCtx.beginPath(); pCtx.arc(0, 0, 23, 0, Math.PI); pCtx.closePath(); pCtx.fill();
+          pCtx.fillStyle = '#f43f5e'; pCtx.beginPath(); pCtx.arc(0, 0, 19, 0, Math.PI); pCtx.closePath(); pCtx.fill();
+          pCtx.fillStyle = '#0f172a';
+          [[-8, 8], [0, 12], [8, 8]].forEach(([sx, sy]) => { pCtx.beginPath(); pCtx.arc(sx, sy, 2.2, 0, Math.PI * 2); pCtx.fill(); });
+          pCtx.restore();
+
+          // Vector candle (bottom-left)
+          pCtx.save();
+          pCtx.translate(110, H - 96);
+          const cg = pCtx.createRadialGradient(0, -24, 2, 0, -24, 28);
+          cg.addColorStop(0, 'rgba(253, 224, 71, 0.75)'); cg.addColorStop(1, 'rgba(253, 224, 71, 0)');
+          pCtx.fillStyle = cg; pCtx.beginPath(); pCtx.arc(0, -24, 28, 0, Math.PI * 2); pCtx.fill();
+          pCtx.fillStyle = '#f59e0b'; pCtx.beginPath(); pCtx.moveTo(0, -38); pCtx.quadraticCurveTo(10, -24, 0, -14); pCtx.quadraticCurveTo(-10, -24, 0, -38); pCtx.fill();
+          pCtx.fillStyle = '#fef9c3'; pCtx.beginPath(); pCtx.arc(0, -21, 4.5, 0, Math.PI * 2); pCtx.fill();
+          pCtx.fillStyle = '#fef3c7'; pCtx.fillRect(-10, -13, 20, 32);
+          pCtx.fillStyle = '#b45309'; pCtx.fillRect(-14, 18, 28, 5);
+          pCtx.restore();
+
+          // Vector Persian lantern (bottom-right)
+          pCtx.save();
+          pCtx.translate(W - 110, H - 96);
+          const lg = pCtx.createRadialGradient(0, -2, 2, 0, -2, 32);
+          lg.addColorStop(0, 'rgba(254, 240, 138, 0.7)'); lg.addColorStop(1, 'rgba(254, 240, 138, 0)');
+          pCtx.fillStyle = lg; pCtx.beginPath(); pCtx.arc(0, -2, 32, 0, Math.PI * 2); pCtx.fill();
+          pCtx.fillStyle = '#d97706'; pCtx.fillRect(-10, -24, 20, 5); pCtx.fillRect(-10, 16, 20, 5);
+          pCtx.fillStyle = '#f59e0b'; pCtx.strokeStyle = '#fde68a'; pCtx.lineWidth = 2;
+          pCtx.beginPath(); pCtx.moveTo(-12, -19); pCtx.lineTo(12, -19); pCtx.lineTo(16, -2); pCtx.lineTo(11, 16); pCtx.lineTo(-11, 16); pCtx.lineTo(-16, -2); pCtx.closePath(); pCtx.fill(); pCtx.stroke();
+          pCtx.fillStyle = '#fffbeb'; pCtx.beginPath(); pCtx.arc(0, -2, 6, 0, Math.PI * 2); pCtx.fill();
+          pCtx.restore();
         }
 
         // Header badge
@@ -2849,36 +3067,32 @@
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
-          addWarmth(12, '🎨 کارت‌پستال یلدایی اختصاصی تو آماده و دانلود شد!');
+          addWarmth(12, `<span class="mg-row">${mgIcon('palette', 'mg-sm')} کارت‌پستال یلدایی اختصاصی تو آماده و دانلود شد!</span>`);
           playArpeggio([0, 4, 7]);
-          showToast('⬇️ کارت‌پستال یلدایی با کیفیت بالا دانلود شد!');
+          showToast('کارت‌پستال یلدایی با کیفیت بالا دانلود شد!', 'download');
         } catch (_) {
           showToast('برای ذخیره، روی تصویر کارت راست‌کلیک کرده و Save Image را بزنید.');
         }
       });
 
       document.getElementById('copyCardTextBtn').addEventListener('click', () => {
-        const text = `🍉 یلدایتان مبارک!\nتقدیم به ${cardToInput.value.trim() || 'دوستِ جانم'}\n\n${cardMsgInput.value.trim()}\n\n— ${cardFromInput.value.trim() || 'با عشق'}`;
-        copyToClipboard(text, '📋 متن تبریک یلدایی کپی شد!');
+        const text = `یلدایتان مبارک!\nتقدیم به ${cardToInput.value.trim() || 'دوستِ جانم'}\n\n${cardMsgInput.value.trim()}\n\n— ${cardFromInput.value.trim() || 'با عشق'}`;
+        copyToClipboard(text, 'متن تبریک یلدایی کپی شد!');
       });
 
       // ============================================================
       // VIEW 6: PERSONAL SHAREABLE LINK & ANIMATED FRIEND GIFTS
       // ============================================================
       const GIFT_CATALOG = {
-        pomegranate: { emoji: '🍎', label: 'انارِ یاقوتیِ انفجاری', colors: ['#e11d48', '#fb7185', '#be123c', '#fde68a'], notes: [0, 3, 4, 7, 10] },
-        watermelon: { emoji: '🍉', label: 'هندوانه‌ی شیرینِ شبِ چله', colors: ['#10b981', '#f43f5e', '#6ee7b7', '#fda4af'], notes: [2, 4, 6, 9] },
-        candle: { emoji: '🕯️', label: 'شمعِ آرزوی روشن', colors: ['#fde68a', '#f59e0b', '#fb923c', '#ffffff'], notes: [0, 4, 7] },
-        lantern: { emoji: '🏮', label: 'فانوسِ طلاییِ پرواز', colors: ['#f59e0b', '#fef08a', '#e11d48', '#14b8a6'], notes: [0, 2, 4, 7, 9] },
-        tea: { emoji: '☕', label: 'استکان چایِ زعفرانی داغ', colors: ['#f59e0b', '#fcd34d', '#fef3c7', '#d97706'], notes: [1, 4, 5, 8] },
-        box: { emoji: '🎁', label: 'جعبه‌ی کادویِ یلداییِ سوپرایز', colors: ['#e11d48', '#f5b942', '#10b981', '#38bdf8'], notes: [0, 2, 4, 6, 7, 10] }
+        pomegranate: { icon: 'pomegranate', label: 'انارِ یاقوتیِ انفجاری', colors: ['#e11d48', '#fb7185', '#be123c', '#fde68a'], notes: [0, 3, 4, 7, 10] },
+        watermelon: { icon: 'watermelon', label: 'هندوانه‌ی شیرینِ شبِ چله', colors: ['#10b981', '#f43f5e', '#6ee7b7', '#fda4af'], notes: [2, 4, 6, 9] },
+        candle: { icon: 'candle', label: 'شمعِ آرزوی روشن', colors: ['#fde68a', '#f59e0b', '#fb923c', '#ffffff'], notes: [0, 4, 7] },
+        lantern: { icon: 'lantern', label: 'فانوسِ طلاییِ پرواز', colors: ['#f59e0b', '#fef08a', '#e11d48', '#14b8a6'], notes: [0, 2, 4, 7, 9] },
+        tea: { icon: 'tea', label: 'استکان چایِ زعفرانی داغ', colors: ['#f59e0b', '#fcd34d', '#fef3c7', '#d97706'], notes: [1, 4, 5, 8] },
+        box: { icon: 'gift', label: 'جعبه‌ی کادویِ یلداییِ سوپرایز', colors: ['#e11d48', '#f5b942', '#10b981', '#38bdf8'], notes: [0, 2, 4, 6, 7, 10] }
       };
 
-      const SEED_GIFTS = [
-        { id: 'g1', sender: 'نگار', gift: 'pomegranate', message: 'یلدات مبارک! ایشالا دلت همیشه مثل دونه‌های این انار سرخ و پرانرژی باشه.', time: 'امشب' },
-        { id: 'g2', sender: 'کیان', gift: 'tea', message: 'یه استکان چای داغ زعفرانی مهمون من باش! زمستونِ پربرکتی برات می‌خوام.', time: 'امشب' },
-        { id: 'g3', sender: 'سارا', gift: 'lantern', message: 'این فانوس رو برای روشن موندنِ همه‌ی آرزوهای قشنگت فرستادم روی سفره‌ات!', time: 'امشب' }
-      ];
+      const SEED_GIFTS = [];
 
       let hostProfile = safeStorageGet('yalda_host_profile_v1', {
         name: 'میزبانِ خوش‌ذوق',
@@ -2920,7 +3134,7 @@
               message: r.message || '',
               photoData: r.photo_data || null,
               voiceData: r.voice_data || null,
-              time: 'آنلاین ☁️'
+              time: 'آنلاین'
             }));
             renderGiftsGrid();
           }
@@ -2955,8 +3169,9 @@
         }
       }
 
-      let receivedGifts = safeStorageGet('yalda_received_gifts_v1', SEED_GIFTS);
-      if (!Array.isArray(receivedGifts) || receivedGifts.length === 0) receivedGifts = SEED_GIFTS.slice();
+      let receivedGifts = safeStorageGet('yalda_received_gifts_v1', []);
+      if (!Array.isArray(receivedGifts)) receivedGifts = [];
+      receivedGifts = receivedGifts.filter(g => g && !['g1', 'g2', 'g3'].includes(g.id));
 
       let selectedGiftType = 'pomegranate';
       let activeCelebGift = null;
@@ -3039,9 +3254,9 @@
       function openGiftCelebration(giftObj) {
         activeCelebGift = giftObj;
         const meta = GIFT_CATALOG[giftObj.gift] || GIFT_CATALOG.pomegranate;
-        celebEmoji.textContent = meta.emoji;
-        celebBadge.textContent = giftObj.anonymous ? `${meta.label} • پیامِ ناشناس 🎭` : meta.label;
-        celebTitle.textContent = giftObj.anonymous ? 'هدیه از طرفِ یک دوستِ ناشناس 🎭' : `هدیه از طرفِ ${giftObj.sender}`;
+        celebEmoji.innerHTML = mgIcon(meta.icon || 'gift', 'mg-hero');
+        celebBadge.innerHTML = giftObj.anonymous ? `<span class="mg-row">${escHtml(meta.label)} • پیامِ ناشناس ${mgIcon('mask', 'mg-sm')}</span>` : escHtml(meta.label);
+        celebTitle.innerHTML = giftObj.anonymous ? `<span class="mg-row">هدیه از طرفِ یک دوستِ ناشناس ${mgIcon('mask', 'mg-md')}</span>` : escHtml(`هدیه از طرفِ ${giftObj.sender}`);
         celebMessage.textContent = giftObj.message;
 
         const hasPhoto = Boolean(giftObj.photoData);
@@ -3074,6 +3289,7 @@
       }
 
       function renderGiftsGrid() {
+        if (!giftsGrid || !giftCountBadge) return;
         giftCountBadge.textContent = `${toFa(receivedGifts.length)} هدیه`;
         giftsGrid.innerHTML = '';
         receivedGifts.slice().reverse().forEach(g => {
@@ -3082,9 +3298,9 @@
           card.type = 'button';
           card.className = 'text-right p-4 rounded-2xl bg-slate-900/75 hover:bg-slate-800/85 border border-amber-400/20 hover:border-amber-400/55 transition group flex flex-col gap-2.5 overflow-hidden min-w-0 w-full';
           const badges = [];
-          if (g.anonymous) badges.push('🎭 ناشناس');
-          if (g.photoData) badges.push('📷 عکس');
-          if (g.voiceData) badges.push('🎙️ ویس');
+          if (g.anonymous) badges.push(`${mgIcon('mask', 'mg-sm')} ناشناس`);
+          if (g.photoData) badges.push(`${mgIcon('camera', 'mg-sm')} عکس`);
+          if (g.voiceData) badges.push(`${mgIcon('mic', 'mg-sm')} ویس`);
           const badgesHtml = badges.length
             ? `<div class="flex flex-wrap gap-1">${badges.map(b => `<span class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-amber-200">${b}</span>`).join('')}</div>`
             : '';
@@ -3092,9 +3308,9 @@
           card.innerHTML = `
             <div class="flex items-center justify-between gap-2 w-full">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="text-2xl group-hover:scale-125 transition shrink-0">${meta.emoji}</span>
+                <span class="group-hover:scale-110 transition shrink-0">${mgIcon(meta.icon || 'gift', 'mg-lg')}</span>
                 <div class="min-w-0">
-                  <div class="text-xs font-bold text-amber-200 truncate">${g.anonymous ? 'یک دوستِ ناشناس 🎭' : g.sender}</div>
+                  <div class="text-xs font-bold text-amber-200 truncate">${g.anonymous ? `یک دوستِ ناشناس ${mgIcon('mask', 'mg-sm')}` : escHtml(g.sender)}</div>
                   <div class="text-[10px] text-rose-300 truncate">${meta.label}</div>
                 </div>
               </div>
@@ -3102,7 +3318,7 @@
             </div>
             <p class="text-xs text-slate-200 leading-6 line-clamp-3">${g.message}</p>
             ${badgesHtml}
-            <div class="text-[11px] text-amber-300/90 font-semibold mt-auto pt-1">✨ کلیک برای مشاهده و پخش انیمیشن</div>
+            <div class="text-[11px] text-amber-300/90 font-semibold mt-auto pt-1">${mgIcon('sparkle', 'mg-sm')} کلیک برای مشاهده و پخش انیمیشن</div>
           `;
           card.addEventListener('click', () => openGiftCelebration(g));
           giftsGrid.appendChild(card);
@@ -3130,11 +3346,11 @@
       modeGuestBtn.addEventListener('click', () => setMyLinkMode('guest'));
       document.getElementById('testAsGuestBtn').addEventListener('click', () => {
         setMyLinkMode('guest');
-        showToast('👀 الان دقیقاً همون صفحه‌ای رو می‌بینی که دوستات با باز کردن لینکت می‌بینن!');
+        showToast('الان دقیقاً همون صفحه‌ای رو می‌بینی که دوستات با باز کردن لینکت می‌بینن!', 'eye');
       });
 
       document.getElementById('copyPersonalLinkBtn').addEventListener('click', () => {
-        copyToClipboard(generatedLinkText.textContent, '🔗 لینک اختصاصی سفره‌ی یلدات کپی شد! بفرست برای دوستات.');
+        copyToClipboard(generatedLinkText.textContent, 'لینک اختصاصی سفره‌ی یلدات کپی شد! بفرست برای دوستات.');
       });
 
       document.querySelectorAll('.gift-opt-btn').forEach(btn => {
@@ -3181,7 +3397,7 @@
         guestSenderInput.disabled = guestAnonToggle.checked;
         if (guestAnonToggle.checked) {
           guestSenderInput.value = '';
-          guestSenderInput.placeholder = 'پیام تو به‌صورت ناشناس ارسال می‌شه 🎭';
+          guestSenderInput.placeholder = 'پیام تو به‌صورت ناشناس ارسال می‌شه';
         } else {
           guestSenderInput.placeholder = 'مثلاً: رفیقِ قدیمی، مریم، امیر...';
         }
@@ -3203,7 +3419,7 @@
             pendingPhotoData = c.toDataURL('image/jpeg', 0.78);
             giftPhotoPreviewImg.src = pendingPhotoData;
             syncMediaPreview();
-            showToast('📷 عکسِ یادگاری به هدیه‌ات اضافه شد!');
+            showToast('عکسِ یادگاری به هدیه‌ات اضافه شد!', 'camera');
           };
           img.src = reader.result;
         };
@@ -3223,7 +3439,7 @@
         pendingVoiceData = url;
         giftVoicePreviewAudio.src = url;
         syncMediaPreview();
-        showToast('🎙️ فایل صوتی به هدیه‌ات پیوست شد!');
+        showToast('فایل صوتی به هدیه‌ات پیوست شد!', 'mic');
       });
 
       document.getElementById('clearGiftVoiceBtn').addEventListener('click', () => {
@@ -3243,7 +3459,7 @@
           mediaRecorder.stop();
         }
         isRecordingVoice = false;
-        giftRecordVoiceBtn.textContent = '🎙️ ضبط ویس';
+        giftRecordVoiceBtn.innerHTML = `<span class="mg-row">${mgIcon('mic', 'mg-sm')} ضبط ویس</span>`;
         giftRecordVoiceBtn.classList.remove('animate-pulse', 'bg-rose-600', 'text-white');
       }
 
@@ -3253,7 +3469,7 @@
           return;
         }
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
-          showToast('ضبط مستقیم در این مرورگر فعال نیست؛ می‌تونی از دکمه «📎 فایل صوتی» ویس بفرستی!');
+          showToast('ضبط مستقیم در این مرورگر فعال نیست؛ می‌تونی از دکمه «فایل صوتی» ویس بفرستی!', 'attach');
           return;
         }
         try {
@@ -3269,20 +3485,20 @@
             pendingVoiceData = URL.createObjectURL(blob);
             giftVoicePreviewAudio.src = pendingVoiceData;
             syncMediaPreview();
-            showToast('🎙️ ویسِ یلدایی ضبط شد و آماده‌ی ارساله!');
+            showToast('ویسِ یلدایی ضبط شد و آماده‌ی ارساله!', 'mic');
           };
           mediaRecorder.start();
           isRecordingVoice = true;
           recordSeconds = 0;
-          giftRecordVoiceBtn.textContent = '⏹️ توقف ضبط (۰ ثانیه)';
+          giftRecordVoiceBtn.innerHTML = `<span class="mg-row">${mgIcon('stop', 'mg-sm')} توقف ضبط (۰ ثانیه)</span>`;
           giftRecordVoiceBtn.classList.add('animate-pulse', 'bg-rose-600', 'text-white');
           recordTimer = setInterval(() => {
             recordSeconds += 1;
-            giftRecordVoiceBtn.textContent = `⏹️ توقف ضبط (${toFa(recordSeconds)} ثانیه)`;
+            giftRecordVoiceBtn.innerHTML = `<span class="mg-row">${mgIcon('stop', 'mg-sm')} توقف ضبط (${toFa(recordSeconds)} ثانیه)</span>`;
             if (recordSeconds >= 30) stopVoiceRecording();
           }, 1000);
         } catch (_) {
-          showToast('دسترسی میکروفون داده نشد؛ می‌تونی از دکمه «📎 فایل صوتی» ویس آماده انتخاب کنی!');
+          showToast('دسترسی میکروفون داده نشد؛ می‌تونی از دکمه «فایل صوتی» ویس آماده انتخاب کنی!', 'attach');
         }
       });
 
@@ -3322,7 +3538,7 @@
         giftVoiceFileInput.value = '';
         syncMediaPreview();
 
-        addWarmth(15, `🎁 ${isAnon ? 'یک دوستِ ناشناس' : sender} یک هدیه‌ی انیمیشنی روی سفره‌ی یلدات گذاشت!`);
+        addWarmth(15, `<span class="mg-row">${mgIcon('gift', 'mg-sm')} ${escHtml(isAnon ? 'یک دوستِ ناشناس' : sender)} یک هدیه‌ی انیمیشنی روی سفره‌ی یلدات گذاشت!</span>`);
         openGiftCelebration(newGift);
       });
 
@@ -3337,7 +3553,7 @@
           g: activeCelebGift.gift,
           m: activeCelebGift.message
         });
-        copyToClipboard(url, '🔗 لینکِ اختصاصی این هدیه کپی شد! هر کی بازش کنه انیمیشنش اجرا می‌شه.');
+        copyToClipboard(url, 'لینکِ اختصاصی این هدیه کپی شد! هر کی بازش کنه انیمیشنش اجرا می‌شه.');
       });
 
       // Gift current Hafez reading directly to My Link table
@@ -3372,7 +3588,7 @@
           updateHostUI();
           setMyLinkMode('guest');
           switchTab('mylink');
-          showToast(`✨ به سفره‌ی یلدایِ ${data.n} خوش اومدی!`);
+          showToast(`به سفره‌ی یلدایِ ${data.n} خوش اومدی!`, 'sparkle');
         } else if (data.t === 'gift' && data.m) {
           if (data.n) {
             hostProfile.name = data.n;
@@ -3410,19 +3626,19 @@
       const DEFAULT_TRACKS = [
         {
           title: 'علی مولایی — شبِ طولانی (آخ تو شب یلدای منی)',
-          sub: '🎵 آهنگ پیش‌فرض ۱ • شب یلدا',
+          icon: 'music', sub: 'آهنگ پیش‌فرض ۱ • شب یلدا',
           type: 'audio',
           src: 'assets/music.mp3'
         },
         {
           title: 'Miguel Phonk (Violin) — Aaron Rivera',
-          sub: '🎻 آهنگ پیش‌فرض ۲ • ویولن حماسی',
+          icon: 'violin', sub: 'آهنگ پیش‌فرض ۲ • ویولن حماسی',
           type: 'audio',
           src: 'assets/miguel_phonk.m4a'
         },
         {
           title: 'ملودیِ زنده‌ی سنتورِ شبِ یلدا',
-          sub: '🎹 نوای گرمِ سنتورِ ساخته‌شده با Web Audio',
+          icon: 'santoor', sub: 'نوای گرمِ سنتورِ ساخته‌شده با Web Audio',
           type: 'santoor',
           src: ''
         }
@@ -3461,7 +3677,7 @@
       }
 
       function updateMusicUI() {
-        musicPlayBtn.textContent = musicPlaying ? '⏸️' : '▶️';
+        musicPlayBtn.innerHTML = mgIcon(musicPlaying ? 'pause' : 'play', 'mg-sm');
         musicEq.classList.toggle('eq-playing', musicPlaying);
       }
 
@@ -3472,7 +3688,7 @@
           musicTrackSelect.value = String(idx);
         }
         musicTrackTitle.textContent = track.title;
-        musicTrackSub.textContent = track.sub;
+        musicTrackSub.innerHTML = `<span class="mg-row">${mgIcon(track.icon || 'music', 'mg-sm')} ${escHtml(track.sub)}</span>`;
 
         if (track.type === 'audio') {
           stopMelodyLoop();
@@ -3511,7 +3727,7 @@
       musicNextBtn.addEventListener('click', () => {
         const nextIdx = (currentTrackIdx + 1) % DEFAULT_TRACKS.length;
         selectTrack(nextIdx, true);
-        showToast(`🎵 در حال پخش: ${DEFAULT_TRACKS[nextIdx].title}`);
+        showToast(`در حال پخش: ${DEFAULT_TRACKS[nextIdx].title}`, DEFAULT_TRACKS[nextIdx].icon || 'music');
       });
 
       musicPlayBtn.addEventListener('click', () => {
@@ -3549,16 +3765,16 @@
         const newIdx = DEFAULT_TRACKS.length;
         DEFAULT_TRACKS.push({
           title: cleanTitle,
-          sub: '🎵 آهنگِ انتخابیِ خودت در فضای کرسی',
+          icon: 'headphones', sub: 'آهنگِ انتخابیِ خودت در فضای کرسی',
           type: 'audio',
           src: objectUrl
         });
         const opt = document.createElement('option');
         opt.value = String(newIdx);
-        opt.textContent = `🎧 ${cleanTitle}`;
+        opt.textContent = cleanTitle;
         musicTrackSelect.appendChild(opt);
         selectTrack(newIdx, true);
-        showToast(`🎵 آهنگ «${cleanTitle}» آماده‌ی پخش شد!`);
+        showToast(`آهنگ «${cleanTitle}» آماده‌ی پخش شد!`, 'headphones');
       });
 
       // ============================================================
@@ -3576,49 +3792,49 @@
 
       const YALDA_3D_TRIVIA = {
         pomegranate: {
-          emoji: '🍎',
+          icon: 'pomegranate',
           title: 'انار؛ نمادِ خورشید و برکت',
           body: 'در فرهنگ ایرانِ باستان، انار به خاطر رنگِ سرخِ یاقوتی و صدها دانه‌ی درخشانش نمادِ زایش، فراوانی و نورِ خورشید در دلِ تاریک‌ترین شبِ سال بوده است.',
           cam: { theta: 0.45, phi: 0.92, radius: 5.1, lookAt: [0.0, 1.45, 0.25] }
         },
         watermelon: {
-          emoji: '🍉',
+          icon: 'watermelon',
           title: 'هندوانه؛ یادگارِ گرمای تابستان',
           body: 'گذشتگان باور داشتند خوردنِ هندوانه در شبِ چله باعث می‌شود سرمای زمستان بر تن غلبه نکند و خاطره‌ی گرمای تابستان تا بهار زنده بماند.',
           cam: { theta: 1.15, phi: 0.95, radius: 5.2, lookAt: [0.65, 1.38, 0.28] }
         },
         samovar: {
-          emoji: '🫖',
+          icon: 'samovar',
           title: 'سماور برنجی و گرمای دورهمی',
           body: 'صدای آرامِ قل‌قلِ سماور و بخارِ چای تازه‌دمِ هل و دارچین، قلبِ تپنده‌ی شب‌نشینی‌های طولانیِ زمستانی ایرانیان بوده است.',
           cam: { theta: -0.65, phi: 1.02, radius: 5.4, lookAt: [-1.15, 1.75, -0.75] }
         },
         tea: {
-          emoji: '☕',
+          icon: 'tea',
           title: 'استکانِ کمرباریک و چای زعفرانی',
           body: 'شکلِ کمرباریک استکان باعث می‌شود چای در قسمت پایین دیرتر سرد شود و رنگِ شفافِ آن در نورِ شمع مثل یاقوت بدرخشد.',
           cam: { theta: 0.85, phi: 1.04, radius: 5.0, lookAt: [1.2, 1.35, 0.95] }
         },
         ajil: {
-          emoji: '🥜',
+          icon: 'ajil',
           title: 'آجیلِ شبِ یلدا (آجیلِ مشکل‌گشا)',
           body: 'آجیلِ سنتی یلدا ترکیبی از هفت خوراکیِ شیرین و مقوی (پسته، بادام، گردو، فندق، کشمش، انجیر و توت خشک) است که به نیتِ برکت و گشایش کارها تقسیم می‌شود.',
           cam: { theta: -0.15, phi: 0.88, radius: 5.0, lookAt: [-0.35, 1.4, -0.45] }
         },
         hafez: {
-          emoji: '📖',
+          icon: 'book',
           title: 'تفأل به دیوانِ حافظ',
           body: 'ایرانیان در شبِ یلدا نیت می‌کنند و دیوانِ حافظ را می‌گشایند تا از زبانِ لسان‌الغیب پیامی پر از امید و آرامش برای فصلِ تازه بگیرند.',
           cam: { theta: -0.85, phi: 0.94, radius: 5.1, lookAt: [-0.95, 1.3, 1.05] }
         },
         candles: {
-          emoji: '🕯️',
+          icon: 'candle',
           title: 'شمع و روشنایی در شبِ تاریک',
           body: 'واژه‌ی «یلدا» به معنای تولدِ خورشید است؛ روشن کردنِ شمع و چراغ روی کرسی نمادِ پاسداری از نور و پیروزی روشنایی بر تاریکی است.',
           cam: { theta: -1.45, phi: 1.0, radius: 5.3, lookAt: [-0.95, 1.85, -0.15] }
         },
         persimmon: {
-          emoji: '🍊',
+          icon: 'persimmon',
           title: 'خرمالو؛ میوه‌ی طلاییِ پاییز و زمستان',
           body: 'خرمالوی نارنجی و شیرین آخرین هدیه‌ی پاییز به سفره‌ی یلداست که رنگِ گرمش کنارِ سرخیِ انار و سبزیِ هندوانه، تابلویِ کاملِ رنگ‌های ایرانی را می‌سازد.',
           cam: { theta: 0.2, phi: 0.95, radius: 5.0, lookAt: [0.85, 1.38, -0.45] }
@@ -3986,18 +4202,18 @@
         const info = YALDA_3D_TRIVIA[key];
         if (!info) return;
 
-        triviaEmoji.textContent = info.emoji;
+        triviaEmoji.innerHTML = mgIcon(info.icon || 'pomegranate', 'mg-lg');
         triviaTitle.textContent = info.title;
         triviaBody.textContent = info.body;
         scene3dTriviaCard.classList.remove('hidden');
 
         s3d.discovered.add(key);
-        scene3dFoundBadge.textContent = `🔍 کشف‌شده: ${toFa(s3d.discovered.size)} از ۸`;
+        scene3dFoundBadge.innerHTML = `<span class="mg-row">${mgIcon('search', 'mg-sm')} کشف‌شده: ${toFa(s3d.discovered.size)} از ۸</span>`;
 
         // Smooth camera zoom to item
         s3d.autoRotate = false;
         scene3dAutoRotBtn.setAttribute('aria-pressed', 'false');
-        scene3dAutoRotBtn.textContent = '🔄 چرخش خودکار: خاموش';
+        scene3dAutoRotBtn.innerHTML = `<span class="mg-row">${mgIcon('refresh', 'mg-sm')} چرخش خودکار: خاموش</span>`;
         s3d.targetTheta = info.cam.theta;
         s3d.targetPhi = info.cam.phi;
         s3d.targetRadius = info.cam.radius;
@@ -4013,7 +4229,7 @@
         }
 
         playArpeggio([0, 4, 7]);
-        addWarmth(6, `${info.emoji} دانستنیِ «${info.title}» را کشف کردی!`);
+        addWarmth(6, `<span class="mg-row">${mgIcon(info.icon || 'pomegranate', 'mg-sm')} دانستنیِ «${escHtml(info.title)}» را کشف کردی!</span>`);
       }
 
       function createLantern3D(x, y, z, colorHex) {
@@ -4035,7 +4251,7 @@
         group.userData = { speed: 0.008 + Math.random() * 0.01, phase: Math.random() * Math.PI * 2, baseX: x };
         s3d.scene.add(group);
         s3d.lanterns3d.push(group);
-        scene3dLanternCounter.textContent = `🏮 فانوس‌های سه‌بعدی: ${toFa(s3d.lanterns3d.length)}`;
+        scene3dLanternCounter.innerHTML = `<span class="mg-row">${mgIcon('lantern', 'mg-sm')} فانوس‌های سه‌بعدی: ${toFa(s3d.lanterns3d.length)}</span>`;
       }
 
       function build3DScene() {
@@ -4653,7 +4869,7 @@
       scene3dAutoRotBtn.addEventListener('click', () => {
         s3d.autoRotate = !s3d.autoRotate;
         scene3dAutoRotBtn.setAttribute('aria-pressed', String(s3d.autoRotate));
-        scene3dAutoRotBtn.textContent = s3d.autoRotate ? '🔄 چرخش خودکار: روشن' : '🔄 چرخش خودکار: خاموش';
+        scene3dAutoRotBtn.innerHTML = s3d.autoRotate ? `<span class="mg-row">${mgIcon('refresh', 'mg-sm')} چرخش خودکار: روشن</span>` : `<span class="mg-row">${mgIcon('refresh', 'mg-sm')} چرخش خودکار: خاموش</span>`;
       });
       document.getElementById('scene3dLaunchBtn').addEventListener('click', () => {
         if (!s3d.initialized) initOrResume3D();
@@ -4662,8 +4878,8 @@
         const col = palette[Math.floor(Math.random() * palette.length)];
         createLantern3D((Math.random() - 0.5) * 3.4, 1.6, (Math.random() - 0.5) * 3.4, col);
         playArpeggio([0, 4, 7, 10]);
-        addWarmth(8, '🏮 یک فانوسِ نورانیِ سه‌بعدی به آسمانِ کرسی اضافه شد!');
-        showToast('🏮 فانوس سه‌بعدی تو به پرواز درآمد!');
+        addWarmth(8, `<span class="mg-row">${mgIcon('lantern', 'mg-sm')} یک فانوسِ نورانیِ سه‌بعدی به آسمانِ کرسی اضافه شد!</span>`);
+        showToast('فانوس سه‌بعدی تو به پرواز درآمد!', 'lantern');
       });
 
       // Scrollytelling Chapters + Site-Wide Parallax Scrolling
@@ -4687,7 +4903,7 @@
         el.addEventListener('click', () => {
           s3d.autoRotate = false;
           scene3dAutoRotBtn.setAttribute('aria-pressed', 'false');
-          scene3dAutoRotBtn.textContent = '🔄 چرخش خودکار: خاموش';
+          scene3dAutoRotBtn.innerHTML = `<span class="mg-row">${mgIcon('refresh', 'mg-sm')} چرخش خودکار: خاموش</span>`;
           activateStoryChapter(Number(el.dataset.chapter));
           playSantoorNote(PERSIAN_SCALE[2 + Number(el.dataset.chapter)], 0.45, 0.08);
         });
