@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Noto+Nastaliq+Urdu:wght@400;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
   <style>
     :root {
       --bg-deep: #090d1a;
@@ -553,7 +553,7 @@
           </div>
         </div>
       </div>
-      <audio id="customAudioEl" src="assets/music.mp3" preload="auto" autoplay loop></audio>
+      <audio id="customAudioEl" src="assets/music.mp3" preload="none" loop></audio>
     </header>
 
     <!-- Main Content Area -->
@@ -599,6 +599,8 @@
               <img
                 src="assets/korsi.jpg"
                 alt="سفره و کرسی شب یلدا با انار، هندوانه، دیوان حافظ، سماور و پنجره ارسی برفی"
+                fetchpriority="high"
+                decoding="async"
                 class="w-full h-full object-cover object-center transition duration-700"
                 id="korsiImg"
               />
@@ -751,6 +753,8 @@
               <img
                 src="assets/hafez.jpg"
                 alt="دیوان حافظ تذهیب‌شده در نور شمع"
+                loading="lazy"
+                decoding="async"
                 class="w-full aspect-[4/3] object-cover group-hover:scale-105 transition duration-500"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end justify-center pb-4">
@@ -1539,16 +1543,23 @@
       };
 
       const sfxBasePool = {};
-      Object.keys(SFX_FILES).forEach((key) => {
-        const a = new Audio(SFX_FILES[key]);
-        a.preload = 'auto';
-        sfxBasePool[key] = a;
-      });
+      function getSfxBase(name) {
+        const key = SFX_FILES[name] ? name : 'click';
+        if (!sfxBasePool[key]) {
+          const a = new Audio(SFX_FILES[key]);
+          a.preload = 'auto';
+          sfxBasePool[key] = a;
+        }
+        return sfxBasePool[key];
+      }
+      window.addEventListener('pointerdown', () => {
+        Object.keys(SFX_FILES).forEach((k) => getSfxBase(k));
+      }, { once: true, passive: true });
 
       let lastSfxStamp = 0;
       function playSfx(name = 'click', volume = 0.42) {
         try {
-          const base = sfxBasePool[name] || sfxBasePool.click;
+          const base = getSfxBase(name);
           if (!base) return;
           const clip = base.cloneNode();
           clip.volume = Math.max(0, Math.min(1, volume));
@@ -5173,7 +5184,33 @@
         if (currentTab === 'scene3d') resize3D();
       });
 
-      window.addEventListener('load', () => {
+      function startDefaultMusic() {
+        if (!usingCustomAudio || musicPlaying) return;
+        customAudioEl.volume = Number(musicVolSlider.value) / 100;
+        const p = customAudioEl.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            musicPlaying = true;
+            updateMusicUI();
+          }).catch(() => {
+            const unlock = () => {
+              if (!musicPlaying && usingCustomAudio) {
+                customAudioEl.volume = Number(musicVolSlider.value) / 100;
+                customAudioEl.play().then(() => {
+                  musicPlaying = true;
+                  updateMusicUI();
+                }).catch(() => {});
+              }
+              window.removeEventListener('pointerdown', unlock);
+              window.removeEventListener('keydown', unlock);
+            };
+            window.addEventListener('pointerdown', unlock, { once: true });
+            window.addEventListener('keydown', unlock, { once: true });
+          });
+        }
+      }
+
+      function bootYalda() {
         resizeBg();
         animateBg();
         syncLanternNodes();
@@ -5181,38 +5218,18 @@
         renderPostcard();
         handleIncomingHash();
         syncGiftsFromCloud();
-
-        // Auto-start Yalda music by default (with seamless first-gesture unlock if browser blocks autoplay)
-        function startDefaultMusic() {
-          if (!usingCustomAudio || musicPlaying) return;
-          customAudioEl.volume = Number(musicVolSlider.value) / 100;
-          const p = customAudioEl.play();
-          if (p && typeof p.then === 'function') {
-            p.then(() => {
-              musicPlaying = true;
-              updateMusicUI();
-            }).catch(() => {
-              const unlock = () => {
-                if (!musicPlaying && usingCustomAudio) {
-                  customAudioEl.volume = Number(musicVolSlider.value) / 100;
-                  customAudioEl.play().then(() => {
-                    musicPlaying = true;
-                    updateMusicUI();
-                  }).catch(() => {});
-                }
-                window.removeEventListener('pointerdown', unlock);
-                window.removeEventListener('keydown', unlock);
-              };
-              window.addEventListener('pointerdown', unlock, { once: true });
-              window.addEventListener('keydown', unlock, { once: true });
-            });
-          }
-        }
-        startDefaultMusic();
+        // Start ambient music after initial paint so it never blocks images or UI
+        setTimeout(startDefaultMusic, 800);
         if (document.fonts && document.fonts.ready) {
           document.fonts.ready.then(() => renderPostcard());
         }
-      });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootYalda, { once: true });
+      } else {
+        bootYalda();
+      }
     })();
   </script>
 </body>
