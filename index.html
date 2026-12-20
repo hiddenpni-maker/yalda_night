@@ -1016,7 +1016,7 @@
                 <div id="authLoggedOutView" class="space-y-3">
                   <div class="flex items-center justify-between gap-2 flex-wrap">
                     <div class="text-xs font-bold text-amber-200 flex items-center gap-1.5">
-                      <i data-mg="crown" data-mg-cls="mg-sm"></i> ورود یا ساخت اکانت
+                      <i data-mg="crown" data-mg-cls="mg-sm"></i> اول اکانتت را بساز یا وارد شو
                     </div>
                     <div class="flex items-center gap-1 bg-black/40 p-1 rounded-lg border border-white/10">
                       <button type="button" id="authTabRegisterBtn" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-amber-500 text-slate-950 transition">ساخت اکانت</button>
@@ -1033,7 +1033,7 @@
                     </button>
                   </form>
                   <div id="authStatusMsg" class="hidden text-[11px] leading-relaxed"></div>
-                  <p class="text-[11px] text-slate-400 leading-relaxed">با همین اسم و رمز از هر گوشی و مرورگری می‌توانی وارد صندوق پیام‌هایت شوی.</p>
+                  <p class="text-[11px] text-slate-400 leading-relaxed">برای گرفتن لینک کوتاه و دیدن صندوق پیام‌ها، اول یک اسم و رمز دلخواه برای خودت بساز تا از هر گوشی و مرورگری وارد شوی.</p>
                 </div>
 
                 <div id="authLoggedInView" class="hidden flex flex-wrap items-center justify-between gap-2">
@@ -1045,6 +1045,7 @@
                 </div>
               </div>
 
+              <div id="hostLinkBuilderBody" class="hidden space-y-4">
               <h3 class="font-bold text-amber-200 text-base flex items-center gap-2">
                 <i data-mg="link" data-mg-cls="mg-md"></i> لینکِ اختصاصیِ خودت رو بساز
               </h3>
@@ -1076,10 +1077,11 @@
                   <i data-mg="bulb" data-mg-cls="mg-sm"></i> وقتی دوستت لینک رو باز می‌کنه، اسم و پیام تو رو می‌بینه و هر پیام یا هدیه‌ای بفرسته مستقیم در صندوقِ اختصاصی زیر برای خودت ذخیره می‌شه!
                 </p>
               </div>
+              </div>
             </div>
 
             <!-- REAL PRIVATE HOST INBOX PANEL (CLOUDFLARE D1, ZERO FAKE DATA) -->
-            <div id="hostInboxPanel" class="persian-card rounded-2xl p-5 space-y-4">
+            <div id="hostInboxPanel" class="hidden persian-card rounded-2xl p-5 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="space-y-0.5">
                   <h3 class="font-bold text-amber-200 text-base flex items-center gap-2">
@@ -3424,6 +3426,9 @@
       const authStatusMsg = document.getElementById('authStatusMsg');
       const authUserBadge = document.getElementById('authUserBadge');
       const authLogoutBtn = document.getElementById('authLogoutBtn');
+      const hostLinkBuilderBody = document.getElementById('hostLinkBuilderBody');
+      const hostInboxPanel = document.getElementById('hostInboxPanel');
+      const giftsEmptyState = document.getElementById('giftsEmptyState');
 
       function getAuthHeaders(extra = {}) {
         const h = { ...extra };
@@ -3462,8 +3467,11 @@
       function renderAuthState() {
         if (!authLoggedOutView || !authLoggedInView) return;
         const loggedIn = Boolean(authUser && authToken);
+        const inGuestPanel = guestSendPanel && !guestSendPanel.classList.contains('hidden');
         authLoggedOutView.classList.toggle('hidden', loggedIn);
         authLoggedInView.classList.toggle('hidden', !loggedIn);
+        if (hostLinkBuilderBody) hostLinkBuilderBody.classList.toggle('hidden', !loggedIn);
+        if (hostInboxPanel) hostInboxPanel.classList.toggle('hidden', !loggedIn || inGuestPanel);
         if (loggedIn && authUserBadge) {
           authUserBadge.textContent = `واردشده با @${authUser.username}`;
         }
@@ -3595,9 +3603,6 @@
       }
       renderAuthState();
 
-      const hostInboxPanel = document.getElementById('hostInboxPanel');
-      const giftsEmptyState = document.getElementById('giftsEmptyState');
-
       function getShortCacheKey(payload) {
         if (payload.t === 'gift') {
           return `gift|${payload.n || ''}|${payload.s || ''}|${payload.g || ''}|${payload.m || ''}`;
@@ -3606,6 +3611,7 @@
       }
 
       async function requestShortUrl(payload) {
+        if (payload.t === 'host' && !authToken) return null;
         const key = getShortCacheKey(payload);
         if (shortUrlCache.has(key)) return shortUrlCache.get(key);
         const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -3639,6 +3645,7 @@
       }
 
       function scheduleHostShortLink(name, welcome) {
+        if (!authToken || !authUser) return;
         const cleanName = String(name || '').trim() || DEFAULT_HOST_NAME;
         const cleanWelcome = String(welcome || '').trim() || DEFAULT_HOST_WELCOME;
         const payload = { t: 'host', n: cleanName, w: cleanWelcome };
@@ -3702,17 +3709,23 @@
         const welcome = hostProfile.welcome.trim() || DEFAULT_HOST_WELCOME;
         hostBannerTitle.textContent = `سفره‌ی یلدایِ ${name}`;
         hostBannerWelcome.textContent = welcome;
-        const key = getShortCacheKey({ t: 'host', n: name, w: welcome });
-        generatedLinkText.textContent = shortUrlCache.get(key) || buildHostShareUrl(name, welcome);
-        if (!guestTargetHostCode) scheduleHostShortLink(name, welcome);
+        if (authUser && authToken && !guestTargetHostCode) {
+          const key = getShortCacheKey({ t: 'host', n: name, w: welcome });
+          generatedLinkText.textContent = shortUrlCache.get(key) || (activeHostCode ? `${SHORT_API_BASE}/${activeHostCode}` : '');
+          scheduleHostShortLink(name, welcome);
+        } else {
+          generatedLinkText.textContent = '';
+        }
       }
 
       function setMyLinkMode(mode) {
         const isGuest = mode === 'guest';
+        const loggedIn = Boolean(authUser && authToken);
         hostSetupPanel.classList.toggle('hidden', isGuest);
-        if (hostInboxPanel) hostInboxPanel.classList.toggle('hidden', isGuest);
+        if (hostLinkBuilderBody) hostLinkBuilderBody.classList.toggle('hidden', !loggedIn);
+        if (hostInboxPanel) hostInboxPanel.classList.toggle('hidden', isGuest || !loggedIn);
         guestSendPanel.classList.toggle('hidden', !isGuest);
-        if (!isGuest && activeHostCode) {
+        if (!isGuest && loggedIn && activeHostCode) {
           syncHostInbox(activeHostCode);
         }
         if (isGuest) {
@@ -5682,8 +5695,6 @@
         syncWishesFromCloud();
         if (authToken) {
           restoreAuthSession();
-        } else if (activeHostCode && !guestTargetHostCode) {
-          syncHostInbox(activeHostCode);
         }
         // Start ambient music after initial paint so it never blocks images or UI
         setTimeout(startDefaultMusic, 800);
