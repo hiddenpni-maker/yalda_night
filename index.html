@@ -1011,6 +1011,40 @@
           <div class="space-y-4">
             <!-- HOST MODE PANEL -->
             <div id="hostSetupPanel" class="persian-card rounded-2xl p-5 space-y-4">
+              <!-- Simple Username / Password Account Box -->
+              <div id="hostAuthBox" class="rounded-xl bg-slate-950/65 border border-amber-400/25 p-3.5 space-y-3">
+                <div id="authLoggedOutView" class="space-y-3">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div class="text-xs font-bold text-amber-200 flex items-center gap-1.5">
+                      <i data-mg="crown" data-mg-cls="mg-sm"></i> ورود یا ساخت اکانت
+                    </div>
+                    <div class="flex items-center gap-1 bg-black/40 p-1 rounded-lg border border-white/10">
+                      <button type="button" id="authTabRegisterBtn" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-amber-500 text-slate-950 transition">ساخت اکانت</button>
+                      <button type="button" id="authTabLoginBtn" class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-300 hover:bg-white/10 transition">ورود</button>
+                    </div>
+                  </div>
+                  <form id="hostAuthForm" class="space-y-2.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <input id="authUsernameInput" type="text" maxlength="24" autocomplete="username" placeholder="نام کاربری دلخواه (بدون فاصله)" class="w-full rounded-xl bg-slate-900/90 border border-white/15 px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+                      <input id="authPasswordInput" type="password" maxlength="64" autocomplete="current-password" placeholder="رمز عبور دلخواه (حداقل ۴ کاراکتر)" class="w-full rounded-xl bg-slate-900/90 border border-white/15 px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+                    </div>
+                    <button type="submit" id="authSubmitBtn" class="w-full py-2 px-3 rounded-xl bg-gradient-to-l from-amber-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-white font-bold text-xs transition active:scale-95">
+                      ساخت اکانت و اتصال لینک کوتاه
+                    </button>
+                  </form>
+                  <div id="authStatusMsg" class="hidden text-[11px] leading-relaxed"></div>
+                  <p class="text-[11px] text-slate-400 leading-relaxed">با همین اسم و رمز از هر گوشی و مرورگری می‌توانی وارد صندوق پیام‌هایت شوی.</p>
+                </div>
+
+                <div id="authLoggedInView" class="hidden flex flex-wrap items-center justify-between gap-2">
+                  <div class="text-xs text-emerald-200 font-semibold flex items-center gap-2 min-w-0">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                    <span id="authUserBadge" class="truncate">اکانت فعال</span>
+                  </div>
+                  <button type="button" id="authLogoutBtn" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-rose-500/30 border border-white/15 text-[11px] font-semibold text-slate-200 transition">خروج</button>
+                </div>
+              </div>
+
               <h3 class="font-bold text-amber-200 text-base flex items-center gap-2">
                 <i data-mg="link" data-mg-cls="mg-md"></i> لینکِ اختصاصیِ خودت رو بساز
               </h3>
@@ -1051,15 +1085,12 @@
                   <h3 class="font-bold text-amber-200 text-base flex items-center gap-2">
                     <i data-mg="gift" data-mg-cls="mg-md"></i> صندوقِ پیام‌های واقعی تو
                   </h3>
-                  <p class="text-[11px] text-slate-400">فقط خودت با همین دستگاه (یا لینک خصوصی صندوق) پیام‌های دوستانت را می‌بینی.</p>
+                  <p class="text-[11px] text-slate-400">با وارد شدن به اکانتت (اسم و رمز) از هر گوشی یا مرورگری پیام‌هایت را می‌بینی.</p>
                 </div>
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span id="giftCountBadge" class="text-[11px] px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/35 text-rose-200 font-bold">۰ پیام</span>
                   <button type="button" id="refreshInboxBtn" title="بروزرسانی صندوق" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-semibold text-amber-100 transition">
                     <span class="mg-row"><i data-mg="refresh" data-mg-cls="mg-sm"></i> بروزرسانی</span>
-                  </button>
-                  <button type="button" id="copyInboxKeyLinkBtn" title="باز کردن صندوق روی گوشی یا دستگاه دیگر" class="px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-[11px] font-semibold text-amber-200 transition">
-                    <span class="mg-row"><i data-mg="link" data-mg-cls="mg-sm"></i> لینک خصوصی صندوق</span>
                   </button>
                 </div>
               </div>
@@ -3361,6 +3392,14 @@
       let hostShortLinkSeq = 0;
       let activeHostCode = safeStorageGet('yalda_host_code_v1', '');
       let guestTargetHostCode = '';
+      let authToken = '';
+      let authUser = null;
+      let authMode = 'register';
+      try {
+        authToken = localStorage.getItem('yalda_auth_token_v1') || '';
+      } catch (_) {
+        authToken = '';
+      }
       let ownerKey = '';
       try {
         ownerKey = localStorage.getItem('yalda_owner_key_v1') || '';
@@ -3373,6 +3412,188 @@
       } catch (_) {
         ownerKey = '';
       }
+
+      const authLoggedOutView = document.getElementById('authLoggedOutView');
+      const authLoggedInView = document.getElementById('authLoggedInView');
+      const authTabRegisterBtn = document.getElementById('authTabRegisterBtn');
+      const authTabLoginBtn = document.getElementById('authTabLoginBtn');
+      const hostAuthForm = document.getElementById('hostAuthForm');
+      const authUsernameInput = document.getElementById('authUsernameInput');
+      const authPasswordInput = document.getElementById('authPasswordInput');
+      const authSubmitBtn = document.getElementById('authSubmitBtn');
+      const authStatusMsg = document.getElementById('authStatusMsg');
+      const authUserBadge = document.getElementById('authUserBadge');
+      const authLogoutBtn = document.getElementById('authLogoutBtn');
+
+      function getAuthHeaders(extra = {}) {
+        const h = { ...extra };
+        if (authToken) h.Authorization = `Bearer ${authToken}`;
+        if (ownerKey) h['X-Owner-Key'] = ownerKey;
+        return h;
+      }
+
+      function setAuthStatus(msg, isError = false) {
+        if (!authStatusMsg) return;
+        if (!msg) {
+          authStatusMsg.classList.add('hidden');
+          authStatusMsg.textContent = '';
+          return;
+        }
+        authStatusMsg.textContent = msg;
+        authStatusMsg.classList.remove('hidden', 'text-rose-300', 'text-emerald-300');
+        authStatusMsg.classList.add(isError ? 'text-rose-300' : 'text-emerald-300');
+      }
+
+      function setAuthMode(mode) {
+        authMode = mode === 'login' ? 'login' : 'register';
+        setAuthStatus('');
+        if (!authTabRegisterBtn || !authTabLoginBtn || !authSubmitBtn) return;
+        if (authMode === 'login') {
+          authTabLoginBtn.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-amber-500 text-slate-950 transition';
+          authTabRegisterBtn.className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-300 hover:bg-white/10 transition';
+          authSubmitBtn.textContent = 'ورود به صندوق پیام‌ها';
+        } else {
+          authTabRegisterBtn.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-amber-500 text-slate-950 transition';
+          authTabLoginBtn.className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-300 hover:bg-white/10 transition';
+          authSubmitBtn.textContent = 'ساخت اکانت و اتصال لینک کوتاه';
+        }
+      }
+
+      function renderAuthState() {
+        if (!authLoggedOutView || !authLoggedInView) return;
+        const loggedIn = Boolean(authUser && authToken);
+        authLoggedOutView.classList.toggle('hidden', loggedIn);
+        authLoggedInView.classList.toggle('hidden', !loggedIn);
+        if (loggedIn && authUserBadge) {
+          authUserBadge.textContent = `واردشده با @${authUser.username}`;
+        }
+      }
+
+      function applyAuthenticatedUser(user, token) {
+        authUser = user;
+        if (token) {
+          authToken = token;
+          try { localStorage.setItem('yalda_auth_token_v1', token); } catch (_) {}
+        }
+        if (user && user.hostCode) {
+          activeHostCode = user.hostCode;
+          safeStorageSet('yalda_host_code_v1', user.hostCode);
+          guestTargetHostCode = '';
+          hostProfile.name = user.name || user.username;
+          hostProfile.welcome = user.welcome || DEFAULT_HOST_WELCOME;
+          safeStorageSet('yalda_host_profile_v1', hostProfile);
+          hostNameInput.value = hostProfile.name;
+          hostWelcomeInput.value = hostProfile.welcome;
+          const shortUrl = user.url || `${SHORT_API_BASE}/${user.hostCode}`;
+          const key = getShortCacheKey({ t: 'host', n: hostProfile.name, w: hostProfile.welcome });
+          shortUrlCache.set(key, shortUrl);
+          shortCodeCache.set(key, user.hostCode);
+          generatedLinkText.textContent = shortUrl;
+          hostBannerTitle.textContent = `سفره‌ی یلدایِ ${hostProfile.name}`;
+          hostBannerWelcome.textContent = hostProfile.welcome;
+          renderAuthState();
+          syncHostInbox(user.hostCode);
+        } else {
+          renderAuthState();
+        }
+      }
+
+      async function restoreAuthSession() {
+        if (!authToken) {
+          renderAuthState();
+          return false;
+        }
+        try {
+          const resp = await fetch(`${SHORT_API_BASE}/api/auth/me`, {
+            headers: { Authorization: `Bearer ${authToken}` },
+            cache: 'no-store',
+          });
+          if (!resp.ok) {
+            authToken = '';
+            authUser = null;
+            try { localStorage.removeItem('yalda_auth_token_v1'); } catch (_) {}
+            renderAuthState();
+            return false;
+          }
+          const data = await resp.json();
+          if (data && data.user) {
+            applyAuthenticatedUser(data.user, authToken);
+            return true;
+          }
+        } catch (_) {}
+        renderAuthState();
+        return false;
+      }
+
+      if (authTabRegisterBtn) authTabRegisterBtn.addEventListener('click', () => setAuthMode('register'));
+      if (authTabLoginBtn) authTabLoginBtn.addEventListener('click', () => setAuthMode('login'));
+      if (hostAuthForm) {
+        hostAuthForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const username = (authUsernameInput.value || '').trim();
+          const password = authPasswordInput.value || '';
+          if (!username || !password) {
+            setAuthStatus('نام کاربری و رمز عبور را وارد کن.', true);
+            return;
+          }
+          setAuthStatus('در حال بررسی...');
+          authSubmitBtn.disabled = true;
+          try {
+            const endpoint = authMode === 'login' ? '/api/auth/login' : '/api/auth/register';
+            const body = authMode === 'login'
+              ? { username, password }
+              : {
+                  username,
+                  password,
+                  name: hostProfile.name.trim() || username,
+                  welcome: hostProfile.welcome.trim() || DEFAULT_HOST_WELCOME,
+                  claimCode: activeHostCode || '',
+                  ownerKey: ownerKey || '',
+                };
+            const resp = await fetch(`${SHORT_API_BASE}${endpoint}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(body),
+            });
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok || !data.ok) {
+              setAuthStatus(data.error || 'مشکلی پیش آمد؛ دوباره تلاش کن.', true);
+              return;
+            }
+            authPasswordInput.value = '';
+            setAuthStatus('');
+            applyAuthenticatedUser(data.user, data.token);
+            showToast(authMode === 'login' ? `خوش برگشتی @${data.user.username}!` : `اکانت @${data.user.username} ساخته شد!`, 'crown');
+          } catch (_) {
+            setAuthStatus('ارتباط با سرور برقرار نشد؛ دوباره امتحان کن.', true);
+          } finally {
+            authSubmitBtn.disabled = false;
+          }
+        });
+      }
+      if (authLogoutBtn) {
+        authLogoutBtn.addEventListener('click', () => {
+          const oldToken = authToken;
+          authToken = '';
+          authUser = null;
+          activeHostCode = '';
+          receivedGifts = [];
+          try {
+            localStorage.removeItem('yalda_auth_token_v1');
+            localStorage.removeItem('yalda_host_code_v1');
+          } catch (_) {}
+          renderAuthState();
+          renderGiftsGrid();
+          showToast('از اکانت خارج شدی.', 'close');
+          if (oldToken) {
+            fetch(`${SHORT_API_BASE}/api/auth/logout`, {
+              method: 'POST',
+              headers: { Authorization: `Bearer ${oldToken}` },
+            }).catch(() => {});
+          }
+        });
+      }
+      renderAuthState();
 
       const hostInboxPanel = document.getElementById('hostInboxPanel');
       const giftsEmptyState = document.getElementById('giftsEmptyState');
@@ -3393,7 +3614,7 @@
           const bodyObj = payload.t === 'host' && ownerKey ? { ...payload, ownerKey } : payload;
           const resp = await fetch(`${SHORT_API_BASE}/api/links`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
             body: JSON.stringify(bodyObj),
             signal: ctrl ? ctrl.signal : undefined,
           });
@@ -3450,11 +3671,11 @@
 
       async function syncHostInbox(codeOverride) {
         const code = String(codeOverride || activeHostCode || '').trim().toLowerCase();
-        if (!code || !ownerKey || guestTargetHostCode === code && !codeOverride) return;
+        if (!code || (!authToken && !ownerKey)) return;
         if (!/^[a-z0-9]{2,8}$/.test(code)) return;
         try {
           const resp = await fetch(`${SHORT_API_BASE}/api/gifts?code=${encodeURIComponent(code)}`, {
-            headers: { 'X-Owner-Key': ownerKey },
+            headers: getAuthHeaders(),
             cache: 'no-store',
           });
           if (!resp.ok) return;
@@ -3569,7 +3790,7 @@
           const badgesHtml = badges.length
             ? `<div class="flex flex-wrap gap-1">${badges.map(b => `<span class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-amber-200">${b}</span>`).join('')}</div>`
             : '';
-          const delBtnHtml = g.dbId && activeHostCode && ownerKey
+          const delBtnHtml = g.dbId && activeHostCode && (authToken || ownerKey)
             ? `<button type="button" data-del-gift="${escHtml(String(g.dbId))}" title="حذف پیام" aria-label="حذف پیام" class="w-6 h-6 rounded-lg bg-white/5 hover:bg-rose-500/30 text-slate-300 hover:text-rose-100 flex items-center justify-center shrink-0 transition">${mgIcon('close', 'mg-sm')}</button>`
             : '';
 
@@ -3598,7 +3819,7 @@
               const dbId = delBtn.getAttribute('data-del-gift');
               fetch(`${SHORT_API_BASE}/api/gifts/${encodeURIComponent(dbId)}?code=${encodeURIComponent(activeHostCode)}`, {
                 method: 'DELETE',
-                headers: { 'X-Owner-Key': ownerKey },
+                headers: getAuthHeaders(),
               }).then(r => {
                 if (r.ok) {
                   receivedGifts = receivedGifts.filter(item => String(item.dbId) !== String(dbId));
@@ -5459,7 +5680,9 @@
         handleIncomingHash();
         syncGiftsFromCloud();
         syncWishesFromCloud();
-        if (activeHostCode && !guestTargetHostCode) {
+        if (authToken) {
+          restoreAuthSession();
+        } else if (activeHostCode && !guestTargetHostCode) {
           syncHostInbox(activeHostCode);
         }
         // Start ambient music after initial paint so it never blocks images or UI
