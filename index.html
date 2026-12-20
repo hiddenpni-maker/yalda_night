@@ -119,8 +119,10 @@
     @media (max-width: 640px) {
       html { font-size: 16.5px; }
       .tab-btn { padding: 0.65rem 0.95rem !important; font-size: 0.92rem !important; }
-      .hotspot { width: 46px !important; height: 46px !important; font-size: 1.25rem; }
-      .persian-card, .persian-card-ruby { padding: 1.15rem !important; }
+      .hotspot { width: 42px !important; height: 42px !important; font-size: 1.15rem; }
+      #korsiCardWrap { padding: 0.5rem !important; }
+      #korsiStage { aspect-ratio: auto !important; height: 320px !important; }
+      .persian-card, .persian-card-ruby { padding: 1.1rem !important; }
       .persian-card p, .persian-card-ruby p { font-size: 0.92rem !important; line-height: 1.8 !important; }
       input, textarea, button { font-size: 0.95rem !important; }
       #scene3dWrap { height: 430px !important; }
@@ -435,59 +437,57 @@
         <!-- Interactive Korsi Stage + Side Dashboard -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <!-- Living Korsi Illustration with Interactive Hotspots -->
-          <div class="lg:col-span-8 persian-card rounded-2xl p-2.5 sm:p-3 overflow-hidden">
+          <div id="korsiCardWrap" class="lg:col-span-8 persian-card rounded-2xl p-2 sm:p-3 overflow-hidden space-y-2.5">
             <div id="korsiStage" class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900 select-none">
               <img
                 src="assets/korsi.jpg"
                 alt="سفره و کرسی شب یلدا با انار، هندوانه، دیوان حافظ، سماور و پنجره ارسی برفی"
-                class="w-full h-full object-cover transition duration-700"
+                class="w-full h-full object-cover object-center transition duration-700"
                 id="korsiImg"
               />
-              <!-- Subtle dark gradient for bottom caption legibility -->
-              <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/75 via-black/25 to-transparent pointer-events-none"></div>
 
               <!-- Flickering Candle Glow Overlay -->
-              <div id="candleAura1" class="candle-aura" style="left: 36.5%; top: 38%;"></div>
+              <div id="candleAura1" class="candle-aura" style="left: 15%; top: 44%;"></div>
 
               <!-- Hotspot 1: Candles -->
-              <button type="button" id="hsCandles" class="hotspot" style="left: 36.5%; top: 43%;" aria-label="روشن یا خاموش کردن شمع‌های کرسی">
+              <button type="button" id="hsCandles" class="hotspot" style="left: 15%; top: 50%;" aria-label="روشن یا خاموش کردن شمع‌های کرسی">
                 <span aria-hidden="true">🕯️</span>
                 <span class="hotspot-tooltip" id="hsCandlesTip">شمع‌ها روشن‌اند (کلیک برای تغییر)</span>
               </button>
 
               <!-- Hotspot 2: Samovar & Tea -->
-              <button type="button" id="hsSamovar" class="hotspot" style="left: 46%; top: 32%;" aria-label="ریختن یک استکان چای زعفرانی داغ">
+              <button type="button" id="hsSamovar" class="hotspot" style="left: 34%; top: 24%;" aria-label="ریختن یک استکان چای زعفرانی داغ">
                 <span aria-hidden="true">🫖</span>
                 <span class="hotspot-tooltip">یک استکان چای داغ بریز!</span>
               </button>
 
               <!-- Hotspot 3: Pomegranates -->
-              <button type="button" id="hsPomegranate" class="hotspot" style="left: 42%; top: 55%;" aria-label="انفجار دانه‌های انار و رفتن به بازی انار جادویی">
+              <button type="button" id="hsPomegranate" class="hotspot" style="left: 48%; top: 68%;" aria-label="انفجار دانه‌های انار و رفتن به بازی انار جادویی">
                 <span aria-hidden="true">🍎</span>
                 <span class="hotspot-tooltip">دانه‌های انارِ جادویی!</span>
               </button>
 
               <!-- Hotspot 4: Divan of Hafez -->
-              <button type="button" id="hsHafez" class="hotspot" style="left: 58.5%; top: 65%;" aria-label="گشودن دیوان حافظ و گرفتن فال">
+              <button type="button" id="hsHafez" class="hotspot" style="left: 78%; top: 72%;" aria-label="گشودن دیوان حافظ و گرفتن فال">
                 <span aria-hidden="true">📖</span>
                 <span class="hotspot-tooltip">نیت کن و فال حافظ بگیر</span>
               </button>
 
               <!-- Hotspot 5: Snowy Window -->
-              <button type="button" id="hsWindow" class="hotspot" style="left: 72%; top: 36%;" aria-label="رفتن به آسمان پرستاره آرزوها">
+              <button type="button" id="hsWindow" class="hotspot" style="left: 78%; top: 26%;" aria-label="رفتن به آسمان پرستاره آرزوها">
                 <span aria-hidden="true">🏮</span>
                 <span class="hotspot-tooltip">فانوس آرزو بفرست تو آسمون</span>
               </button>
+            </div>
 
-              <!-- Interactive Status Ribbon -->
-              <div class="absolute bottom-2.5 inset-x-2.5 flex flex-wrap items-center justify-between gap-1.5 text-[11px] sm:text-xs text-amber-100/95 pointer-events-none">
-                <span id="korsiHint" class="bg-black/55 backdrop-blur-sm px-3 py-1.5 rounded-full border border-amber-400/25">
-                  💡 روی نقاط درخشان سفره کلیک کن!
-                </span>
-                <span id="teaCounterBadge" class="bg-black/55 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/15">
-                  ☕ چای‌های نوشیده‌شده: ۰
-                </span>
-              </div>
+            <!-- Interactive Status Ribbon (placed cleanly BELOW the Korsi image — zero overlap!) -->
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-amber-100/95">
+              <span id="korsiHint" class="bg-black/45 px-3 py-1.5 rounded-full border border-amber-400/25">
+                💡 روی آیکون‌های درخشان سفره کلیک کن!
+              </span>
+              <span id="teaCounterBadge" class="bg-black/45 px-3 py-1.5 rounded-full border border-white/15">
+                ☕ چای‌های نوشیده‌شده: ۰
+              </span>
             </div>
           </div>
 
@@ -2032,25 +2032,28 @@
       }
 
       function spawnGameItem() {
+        const elapsed = Math.max(0, 30 - gameState.timeLeft);
         const r = Math.random();
         let type = 'pomegranate';
-        if (r > 0.88) type = 'lantern';
-        else if (r > 0.72) type = 'cloud';
-        else if (r > 0.45) type = 'watermelon';
+        if (r > 0.92) type = 'lantern';
+        else if (r > 0.64) type = 'cloud';
+        else if (r > 0.36) type = 'watermelon';
 
-        const radius = type === 'lantern' ? 28 : type === 'cloud' ? 30 : 32;
-        const x = radius + 16 + Math.random() * Math.max(40, gameState.w - (radius + 16) * 2);
-        const speedMult = 1 + (30 - gameState.timeLeft) * 0.015;
+        const shrink = Math.min(4, elapsed * 0.12);
+        const radius = (type === 'lantern' ? 21 : type === 'cloud' ? 25 : type === 'watermelon' ? 24 : 23) - shrink;
+        const x = radius + 14 + Math.random() * Math.max(40, gameState.w - (radius + 14) * 2);
+        const speedMult = 1 + elapsed * 0.028;
+        const baseVy = type === 'lantern' ? 7.4 : 6.1;
         gameState.items.push({
           type,
           x,
           y: gameState.h + radius + 10,
-          vx: (Math.random() - 0.5) * 1.6,
-          vy: -(3.4 + Math.random() * 2.2) * speedMult,
-          gravity: 0.055,
+          vx: (Math.random() - 0.5) * (3.8 + elapsed * 0.08),
+          vy: -(baseVy + Math.random() * 2.6) * speedMult,
+          gravity: 0.145 * (1 + elapsed * 0.015),
           radius,
-          rot: (Math.random() - 0.5) * 0.4,
-          vRot: (Math.random() - 0.5) * 0.03
+          rot: (Math.random() - 0.5) * 0.6,
+          vRot: (Math.random() - 0.5) * 0.09
         });
       }
 
@@ -2212,10 +2215,13 @@
         const step = dt / 16.67;
 
         gameState.spawnTimer += dt;
-        const spawnInterval = Math.max(380, 720 - (30 - gameState.timeLeft) * 8);
+        const elapsed = Math.max(0, 30 - gameState.timeLeft);
+        const spawnInterval = Math.max(210, 520 - elapsed * 11);
         if (gameState.spawnTimer >= spawnInterval) {
           gameState.spawnTimer = 0;
           spawnGameItem();
+          if (Math.random() < 0.38) spawnGameItem();
+          if (elapsed > 15 && Math.random() < 0.28) spawnGameItem();
         }
 
         // Update items
@@ -2233,6 +2239,7 @@
           if (it.vy > 0 && it.y > gameState.h + it.radius + 30) {
             if (it.type === 'pomegranate' || it.type === 'watermelon') {
               gameState.combo = 1;
+              gameState.score = Math.max(0, gameState.score - 3);
               updateGameHud();
             }
             gameState.items.splice(i, 1);
@@ -2267,24 +2274,25 @@
           const it = gameState.items[i];
           const dx = x - it.x;
           const dy = y - it.y;
-          if (dx * dx + dy * dy <= (it.radius + 14) * (it.radius + 14)) {
+          if (dx * dx + dy * dy <= (it.radius + 6) * (it.radius + 6)) {
             gameState.items.splice(i, 1);
             if (it.type === 'cloud') {
-              gameState.score = Math.max(0, gameState.score - 5);
+              gameState.score = Math.max(0, gameState.score - 15);
+              gameState.timeLeft = Math.max(1, gameState.timeLeft - 2);
               gameState.combo = 1;
-              burstGameParticles(it.x, it.y, ['#94a3b8', '#cbd5e1', '#e2e8f0'], 12);
-              addPopup(it.x, it.y, '-۵ ❄️', '#cbd5e1');
+              burstGameParticles(it.x, it.y, ['#94a3b8', '#cbd5e1', '#e2e8f0'], 16);
+              addPopup(it.x, it.y, '-۱۵ و ۲- ثانیه ❄️', '#f87171');
               playMissSound();
             } else {
-              const base = it.type === 'lantern' ? 25 : it.type === 'watermelon' ? 15 : 10;
+              const base = it.type === 'lantern' ? 30 : it.type === 'watermelon' ? 15 : 10;
               const gained = base * Math.min(4, gameState.combo);
               gameState.score += gained;
               gameState.combo = Math.min(8, gameState.combo + 1);
 
               if (it.type === 'lantern') {
-                gameState.timeLeft = Math.min(45, gameState.timeLeft + 2);
+                gameState.timeLeft = Math.min(35, gameState.timeLeft + 1);
                 burstGameParticles(it.x, it.y, ['#fde68a', '#f59e0b', '#ffffff'], 22);
-                addPopup(it.x, it.y, `+${toFa(gained)} و ۲ ثانیه!`, '#fde68a');
+                addPopup(it.x, it.y, `+${toFa(gained)} و ۱+ ثانیه!`, '#fde68a');
                 playArpeggio([4, 7, 10]);
               } else if (it.type === 'watermelon') {
                 burstGameParticles(it.x, it.y, ['#f43f5e', '#10b981', '#fda4af'], 16);
@@ -2339,8 +2347,8 @@
 
         let rankTitle = 'همراهِ خوش‌ذوقِ یلدا';
         let emoji = '🍎✨';
-        if (gameState.score >= 500) { rankTitle = 'سلطانِ انارِ شبِ چله! 👑'; emoji = '👑🍎🏮'; }
-        else if (gameState.score >= 250) { rankTitle = 'استادِ سفره‌ی یلدا! 🌟'; emoji = '🌟🍉🍎'; }
+        if (gameState.score >= 750) { rankTitle = 'سلطانِ انارِ شبِ چله! 👑'; emoji = '👑🍎🏮'; }
+        else if (gameState.score >= 400) { rankTitle = 'استادِ سفره‌ی یلدا! 🌟'; emoji = '🌟🍉🍎'; }
 
         gameOverlayEmoji.textContent = emoji;
         gameOverlayTitle.textContent = `${rankTitle} — امتیاز: ${toFa(gameState.score)}`;
@@ -3874,6 +3882,75 @@
         return new THREE.CanvasTexture(c);
       }
 
+      function makeWatermelonCutFaceTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 512;
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, 512, 512);
+        // Outer dark green rind semicircle centered at (256, 256), radius 248
+        ctx.beginPath();
+        ctx.arc(256, 256, 248, 0, Math.PI * 2);
+        ctx.fillStyle = '#047857';
+        ctx.fill();
+        // Crisp white pith ring
+        ctx.beginPath();
+        ctx.arc(256, 256, 224, 0, Math.PI * 2);
+        ctx.fillStyle = '#ecfdf5';
+        ctx.fill();
+        // Juicy crimson flesh
+        const g = ctx.createRadialGradient(256, 256, 20, 256, 256, 210);
+        g.addColorStop(0, '#fb7185');
+        g.addColorStop(0.6, '#e11d48');
+        g.addColorStop(1, '#be123c');
+        ctx.beginPath();
+        ctx.arc(256, 256, 206, 0, Math.PI * 2);
+        ctx.fillStyle = g;
+        ctx.fill();
+        // Subtle flesh sparkle grain
+        for (let i = 0; i < 320; i++) {
+          const ang = (i * 2.39996);
+          const rad = Math.sqrt(i / 320) * 195;
+          ctx.fillStyle = 'rgba(255, 228, 230, 0.14)';
+          ctx.fillRect(256 + Math.cos(ang) * rad, 256 + Math.sin(ang) * rad, 3, 3);
+        }
+        // Teardrop black seeds arranged in two natural arcs
+        for (let ring = 0; ring < 2; ring++) {
+          const count = ring === 0 ? 10 : 14;
+          const dist = ring === 0 ? 92 : 148;
+          for (let i = 0; i < count; i++) {
+            const ang = (i / count) * Math.PI * 2 + ring * 0.25;
+            const sx = 256 + Math.cos(ang) * dist;
+            const sy = 256 + Math.sin(ang) * dist;
+            ctx.save();
+            ctx.translate(sx, sy);
+            ctx.rotate(ang + Math.PI / 2);
+            ctx.fillStyle = '#111827';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 5.5, 9.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = 'rgba(255,255,255,0.25)';
+            ctx.beginPath();
+            ctx.ellipse(-1.5, -2.5, 1.5, 3, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+        return new THREE.CanvasTexture(c);
+      }
+
+      function makeContactShadowTexture() {
+        const c = document.createElement('canvas');
+        c.width = 128; c.height = 128;
+        const ctx = c.getContext('2d');
+        const g = ctx.createRadialGradient(64, 64, 8, 64, 64, 62);
+        g.addColorStop(0, 'rgba(0, 0, 0, 0.45)');
+        g.addColorStop(0.6, 'rgba(0, 0, 0, 0.18)');
+        g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 128, 128);
+        return new THREE.CanvasTexture(c);
+      }
+
       function registerClickable3D(group, key) {
         group.userData.itemKey = key;
         group.userData.baseY = group.position.y;
@@ -3881,8 +3958,6 @@
         group.traverse(child => {
           if (child.isMesh) {
             child.userData.itemKey = key;
-            child.castShadow = true;
-            child.receiveShadow = true;
           }
         });
         s3d.clickableGroups.push(group);
@@ -3972,51 +4047,69 @@
         const w = Math.max(300, rect.width);
         const h = Math.max(300, rect.height);
 
-        s3d.renderer = new THREE.WebGLRenderer({ canvas: scene3dCanvas, antialias: true, alpha: true });
-        s3d.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        s3d.renderer = new THREE.WebGLRenderer({
+          canvas: scene3dCanvas,
+          antialias: true,
+          alpha: true,
+          powerPreference: 'high-performance'
+        });
+        s3d.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
         s3d.renderer.setSize(w, h, false);
-        s3d.renderer.shadowMap.enabled = true;
-        s3d.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        s3d.renderer.shadowMap.enabled = false; // Baked contact shadows prevent mobile shadow-acne stripes & GPU crashes
+
+        scene3dCanvas.addEventListener('webglcontextlost', (e) => {
+          e.preventDefault();
+          s3d.running = false;
+        }, false);
 
         s3d.scene = new THREE.Scene();
-        s3d.scene.fog = new THREE.FogExp2(0x070b1a, 0.038);
+        s3d.scene.fog = new THREE.FogExp2(0x070b1a, 0.032);
 
-        s3d.camera = new THREE.PerspectiveCamera(44, w / h, 0.1, 100);
+        // Near=0.5 greatly improves mobile 16-bit depth buffer precision (eliminates Z-fighting/tearing!)
+        s3d.camera = new THREE.PerspectiveCamera(44, w / h, 0.5, 65);
         s3d.raycaster = new THREE.Raycaster();
         s3d.clock = new THREE.Clock();
         s3d.lookAtCur = new THREE.Vector3(0, 1.35, 0);
         s3d.lookAtTarget = new THREE.Vector3(0, 1.35, 0);
 
-        // Lighting (Hemisphere + Warm Key + Candle so brass & Samovar NEVER look black!)
-        s3d.scene.add(new THREE.AmbientLight(0xffe9c7, 0.72));
+        // Clean multi-point lighting (Zero shadow acne, rich warm glow!)
+        s3d.scene.add(new THREE.AmbientLight(0xffe9c7, 0.78));
         s3d.scene.add(new THREE.HemisphereLight(0xfff1d6, 0x3b1525, 0.95));
-        const moonLight = new THREE.DirectionalLight(0xdbeafe, 0.78);
+        const moonLight = new THREE.DirectionalLight(0xdbeafe, 0.72);
         moonLight.position.set(6, 11, 5);
-        moonLight.castShadow = true;
-        moonLight.shadow.mapSize.width = 1024;
-        moonLight.shadow.mapSize.height = 1024;
         s3d.scene.add(moonLight);
 
-        s3d.candleLight = new THREE.PointLight(0xffad3b, 2.6, 18);
+        s3d.candleLight = new THREE.PointLight(0xffad3b, 2.3, 18);
         s3d.candleLight.position.set(-0.95, 2.5, -0.15);
-        s3d.candleLight.castShadow = true;
         s3d.scene.add(s3d.candleLight);
 
-        const warmFill = new THREE.PointLight(0xe11d48, 0.85, 12);
+        const warmFill = new THREE.PointLight(0xe11d48, 0.8, 12);
         warmFill.position.set(2.2, 2.6, 2.0);
         s3d.scene.add(warmFill);
 
         const fabricBump = makeFabricBumpTexture();
         const brassBump = makeHammeredBrassBump();
+        const contactShadowMat = new THREE.MeshBasicMaterial({
+          map: makeContactShadowTexture(),
+          transparent: true,
+          depthWrite: false
+        });
 
-        // 1. Procedural Persian Carpet Floor with Weave Bump
+        function addContactShadow(parent, x, y, z, radius) {
+          const disc = new THREE.Mesh(new THREE.CircleGeometry(radius, 24), contactShadowMat);
+          disc.rotation.x = -Math.PI / 2;
+          disc.position.set(x, y, z);
+          parent.add(disc);
+        }
+
+        // 1. Procedural Persian Carpet Floor
         const floor = new THREE.Mesh(
           new THREE.CircleGeometry(7.6, 56),
-          new THREE.MeshStandardMaterial({ map: makeCarpetTexture(), bumpMap: fabricBump, bumpScale: 0.035, roughness: 0.9 })
+          new THREE.MeshStandardMaterial({ map: makeCarpetTexture(), bumpMap: fabricBump, bumpScale: 0.025, roughness: 0.92 })
         );
         floor.rotation.x = -Math.PI / 2;
-        floor.receiveShadow = true;
         s3d.scene.add(floor);
+        addContactShadow(s3d.scene, 0, 0.015, 0, 3.25);
 
         // Background Glowing Persian Orosi Stained-Glass Arch
         const orosiArch = new THREE.Mesh(
@@ -4026,35 +4119,32 @@
         orosiArch.position.set(0, 2.4, -4.6);
         s3d.scene.add(orosiArch);
 
-        // 2. Detailed Korsi Table with Procedural Termeh Fabric + Weave Bump
+        // 2. Detailed Korsi Table (strictly non-overlapping Y layers — zero Z-fighting!)
         const termehTex = makeTermehTexture();
         const korsiBase = new THREE.Mesh(
-          new THREE.BoxGeometry(4.1, 1.06, 4.1),
-          new THREE.MeshStandardMaterial({ map: termehTex, bumpMap: fabricBump, bumpScale: 0.03, roughness: 0.74 })
+          new THREE.BoxGeometry(4.06, 1.00, 4.06),
+          new THREE.MeshStandardMaterial({ map: termehTex, bumpMap: fabricBump, bumpScale: 0.02, roughness: 0.78 })
         );
-        korsiBase.position.y = 0.53;
-        korsiBase.castShadow = true;
-        korsiBase.receiveShadow = true;
+        korsiBase.position.y = 0.50;
         s3d.scene.add(korsiBase);
 
-        const korsiTop = new THREE.Mesh(
-          new THREE.BoxGeometry(4.24, 0.12, 4.24),
-          new THREE.MeshStandardMaterial({ map: termehTex, bumpMap: fabricBump, bumpScale: 0.025, roughness: 0.64 })
-        );
-        korsiTop.position.y = 1.1;
-        korsiTop.receiveShadow = true;
-        s3d.scene.add(korsiTop);
-
         const goldTrim = new THREE.Mesh(
-          new THREE.BoxGeometry(4.3, 0.05, 4.3),
-          new THREE.MeshStandardMaterial({ color: 0xf5b942, metalness: 0.65, roughness: 0.3 })
+          new THREE.BoxGeometry(4.28, 0.045, 4.28),
+          new THREE.MeshStandardMaterial({ color: 0xf5b942, emissive: 0x3b2204, emissiveIntensity: 0.25, metalness: 0.45, roughness: 0.35 })
         );
-        goldTrim.position.y = 1.04;
+        goldTrim.position.y = 1.028;
         s3d.scene.add(goldTrim);
 
+        const korsiTop = new THREE.Mesh(
+          new THREE.BoxGeometry(4.22, 0.10, 4.22),
+          new THREE.MeshStandardMaterial({ map: termehTex, bumpMap: fabricBump, bumpScale: 0.02, roughness: 0.68 })
+        );
+        korsiTop.position.y = 1.105;
+        s3d.scene.add(korsiTop);
+
         // 4 Sculpted Velvet Cushions with Gold Tassels
-        const cushMat = new THREE.MeshStandardMaterial({ map: termehTex, roughness: 0.8 });
-        const tasselMat = new THREE.MeshStandardMaterial({ color: 0xf5b942, metalness: 0.5 });
+        const cushMat = new THREE.MeshStandardMaterial({ map: termehTex, roughness: 0.82 });
+        const tasselMat = new THREE.MeshStandardMaterial({ color: 0xf5b942, metalness: 0.45, roughness: 0.35 });
         [[0, 2.75, 0], [0, -2.75, 0], [2.75, 0, Math.PI / 2], [-2.75, 0, Math.PI / 2]].forEach(([cx, cz, ry]) => {
           const cg = new THREE.Group();
           const body = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.34, 0.7), cushMat);
@@ -4064,121 +4154,123 @@
             tas.position.set(tx, 0, tz);
             cg.add(tas);
           });
-          cg.position.set(cx, 0.17, cz);
+          cg.position.set(cx, 0.175, cz);
           cg.rotation.y = ry;
           s3d.scene.add(cg);
         });
 
-        // Engraved Hammered Brass Center Tray with Bump Map
+        // Engraved Hammered Brass Center Tray (top surface at y = 1.245)
+        addContactShadow(s3d.scene, 0.15, 1.162, 0.08, 1.65);
         const tray = new THREE.Mesh(
           new THREE.CylinderGeometry(1.55, 1.42, 0.08, 44),
-          new THREE.MeshStandardMaterial({ map: makeTrayTexture(), bumpMap: brassBump, bumpScale: 0.025, metalness: 0.72, roughness: 0.26 })
+          new THREE.MeshStandardMaterial({ map: makeTrayTexture(), bumpMap: brassBump, bumpScale: 0.02, emissive: 0x2c1803, emissiveIntensity: 0.22, metalness: 0.45, roughness: 0.32 })
         );
-        tray.position.set(0.15, 1.2, 0.08);
-        tray.castShadow = true;
-        tray.receiveShadow = true;
+        tray.position.set(0.15, 1.205, 0.08);
         s3d.scene.add(tray);
 
         // --- INTERACTIVE ITEM 1: DETAILED POMEGRANATES (Mottled Ruby Skin Texture + Halved Arils!) ---
         const pomGroup = new THREE.Group();
-        pomGroup.position.set(-0.08, 1.25, 0.28);
+        pomGroup.position.set(-0.18, 1.25, 0.34);
+        addContactShadow(pomGroup, -0.18, 0.008, -0.06, 0.32);
+        addContactShadow(pomGroup, 0.24, 0.008, 0.16, 0.28);
+
         const pomSkinTex = makePomegranateSkinTexture();
-        const pomMat = new THREE.MeshStandardMaterial({ map: pomSkinTex, bumpMap: pomSkinTex, bumpScale: 0.015, roughness: 0.24, metalness: 0.1 });
-        const arilMat = new THREE.MeshStandardMaterial({ color: 0xff1e42, emissive: 0x4a0414, roughness: 0.12, metalness: 0.2 });
+        const pomMat = new THREE.MeshStandardMaterial({ map: pomSkinTex, bumpMap: pomSkinTex, bumpScale: 0.012, roughness: 0.26, metalness: 0.08 });
+        const arilMat = new THREE.MeshStandardMaterial({ color: 0xff1e42, emissive: 0x4a0414, roughness: 0.15, metalness: 0.15 });
 
         // Whole glossy pomegranate
-        const p1 = new THREE.Mesh(new THREE.SphereGeometry(0.28, 24, 18), pomMat);
-        p1.position.set(-0.18, 0.26, -0.08);
+        const p1 = new THREE.Mesh(new THREE.SphereGeometry(0.27, 24, 18), pomMat);
+        p1.position.set(-0.18, 0.27, -0.06);
         pomGroup.add(p1);
-        const crown1 = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.04, 0.12, 7), pomMat);
-        crown1.position.set(-0.18, 0.54, -0.08);
+        const crown1 = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.04, 0.11, 7), pomMat);
+        crown1.position.set(-0.18, 0.54, -0.06);
         pomGroup.add(crown1);
 
-        // Halved pomegranate showing ruby seed cluster
+        // Halved pomegranate showing ruby seed cluster (strictly separated pith)
         const halfRind = new THREE.Mesh(
-          new THREE.SphereGeometry(0.24, 20, 14, 0, Math.PI * 2, Math.PI * 0.48, Math.PI * 0.52),
+          new THREE.SphereGeometry(0.23, 20, 14, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.5),
           pomMat
         );
-        halfRind.position.set(0.24, 0.21, 0.16);
-        halfRind.rotation.x = 0.28;
+        halfRind.position.set(0.24, 0.23, 0.16);
         pomGroup.add(halfRind);
 
         const pith = new THREE.Mesh(
-          new THREE.CircleGeometry(0.22, 18),
-          new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.7 })
+          new THREE.CircleGeometry(0.215, 20),
+          new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.72, polygonOffset: true, polygonOffsetFactor: -1 })
         );
-        pith.position.set(0.24, 0.22, 0.16);
-        pith.rotation.x = -Math.PI / 2 + 0.28;
+        pith.position.set(0.24, 0.238, 0.16);
+        pith.rotation.x = -Math.PI / 2;
         pomGroup.add(pith);
 
         for (let a = 0; a < 18; a++) {
           const ang = (a / 18) * Math.PI * 2;
-          const rad = (a % 3 === 0 ? 0.06 : 0.13);
+          const rad = (a % 3 === 0 ? 0.065 : 0.135);
           const aril = new THREE.Mesh(new THREE.SphereGeometry(0.036, 8, 8), arilMat);
-          aril.position.set(0.24 + Math.cos(ang) * rad, 0.245, 0.16 + Math.sin(ang) * rad);
+          aril.position.set(0.24 + Math.cos(ang) * rad, 0.265, 0.16 + Math.sin(ang) * rad);
           pomGroup.add(aril);
         }
         s3d.scene.add(pomGroup);
         registerClickable3D(pomGroup, 'pomegranate');
 
-        // --- INTERACTIVE ITEM 2: GROUNDED LAYERED WATERMELON WEDGES (Sits flat on tray, ZERO floating!) ---
+        // --- INTERACTIVE ITEM 2: SINGLE-MESH SCULPTED WATERMELON SLICES ON PORCELAIN PLATE (ZERO Z-FIGHTING!) ---
         const melonGroup = new THREE.Group();
-        melonGroup.position.set(0.68, 1.24, 0.26);
-        const rindMat = new THREE.MeshStandardMaterial({ map: makeWatermelonRindTexture(), roughness: 0.42 });
-        const whiteMat = new THREE.MeshStandardMaterial({ color: 0xf0fdf4, roughness: 0.55 });
-        const fleshMat = new THREE.MeshStandardMaterial({ map: makeWatermelonFleshTexture(), roughness: 0.28 });
-        const seedMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.25 });
+        melonGroup.position.set(0.76, 1.25, 0.24);
+        addContactShadow(melonGroup, 0, 0.008, 0, 0.56);
 
-        function buildMelonWedge() {
-          const wGrp = new THREE.Group();
-          const shRind = new THREE.Shape();
-          shRind.absarc(0, 0, 0.44, Math.PI, 0, false);
-          shRind.lineTo(-0.44, 0);
-          const gRind = new THREE.ExtrudeGeometry(shRind, { depth: 0.12, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 2 });
-          gRind.center();
-          const mRind = new THREE.Mesh(gRind, rindMat);
+        // Small white porcelain plate holding the watermelon slices
+        const melonPlate = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.52, 0.42, 0.045, 28),
+          new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.25, metalness: 0.05 })
+        );
+        melonPlate.position.y = 0.025;
+        melonGroup.add(melonPlate);
 
-          const shWhite = new THREE.Shape();
-          shWhite.absarc(0, 0, 0.39, Math.PI, 0, false);
-          shWhite.lineTo(-0.39, 0);
-          const gWhite = new THREE.ExtrudeGeometry(shWhite, { depth: 0.135, bevelEnabled: false });
-          gWhite.center();
-          const mWhite = new THREE.Mesh(gWhite, whiteMat);
-          mWhite.position.y = 0.025;
+        const cutFaceMat = new THREE.MeshStandardMaterial({ map: makeWatermelonCutFaceTexture(), roughness: 0.3 });
+        const rindSideMat = new THREE.MeshStandardMaterial({ map: makeWatermelonRindTexture(), roughness: 0.45 });
 
-          const shFlesh = new THREE.Shape();
-          shFlesh.absarc(0, 0, 0.35, Math.PI, 0, false);
-          shFlesh.lineTo(-0.35, 0);
-          const gFlesh = new THREE.ExtrudeGeometry(shFlesh, { depth: 0.15, bevelEnabled: false });
-          gFlesh.center();
-          const mFlesh = new THREE.Mesh(gFlesh, fleshMat);
-          mFlesh.position.y = 0.045;
+        function buildMelonSlice() {
+          // Single unified semicircle wedge: material[0] = textured cut face (rind+white+crimson+seeds), material[1] = green striped rim!
+          const R = 0.40;
+          const sh = new THREE.Shape();
+          sh.absarc(0, 0, R, Math.PI, 0, false);
+          sh.lineTo(-R, 0);
 
-          wGrp.add(mRind, mWhite, mFlesh);
+          const geo = new THREE.ExtrudeGeometry(sh, {
+            depth: 0.12,
+            bevelEnabled: true,
+            bevelThickness: 0.012,
+            bevelSize: 0.01,
+            bevelSegments: 2,
+            curveSegments: 24
+          });
 
-          // Embedded dark seeds on both faces
-          for (let s = 0; s < 5; s++) {
-            const ang = Math.PI * (0.2 + s * 0.15);
-            const sx = Math.cos(ang) * 0.21;
-            const sy = -Math.sin(ang) * 0.14 + 0.08;
-            [-0.078, 0.078].forEach(sz => {
-              const seed = new THREE.Mesh(new THREE.SphereGeometry(0.02, 6, 6), seedMat);
-              seed.position.set(sx, sy, sz);
-              wGrp.add(seed);
-            });
+          // Normalize UVs on the front/back faces so the circular cut-face texture aligns 1:1 with the wedge arc!
+          const pos = geo.attributes.position;
+          const uv = geo.attributes.uv;
+          for (let i = 0; i < pos.count; i++) {
+            const x = pos.getX(i);
+            const y = pos.getY(i);
+            uv.setXY(i, (x / (R * 2.04)) + 0.5, (y / (R * 2.04)) + 0.5);
           }
-          // Rest flat on tray (base sits at y = 0.22)
-          wGrp.position.y = 0.22;
-          return wGrp;
+          uv.needsUpdate = true;
+          geo.translate(0, 0, -0.06);
+
+          const mesh = new THREE.Mesh(geo, [cutFaceMat, rindSideMat]);
+          // Bottom of the arc is at y = -R (-0.40); lift by +0.445 so it rests cleanly on top of the plate (y=0.048)!
+          mesh.position.y = 0.445;
+          return mesh;
         }
 
-        const wedge1 = buildMelonWedge();
-        wedge1.rotation.y = -0.5;
-        const wedge2 = buildMelonWedge();
-        wedge2.position.set(-0.14, 0.22, 0.24);
-        wedge2.rotation.y = -0.22;
-        wedge2.scale.setScalar(0.9);
-        melonGroup.add(wedge1, wedge2);
+        const slice1 = buildMelonSlice();
+        slice1.position.set(0.06, 0.445, -0.14);
+        slice1.rotation.y = -0.35;
+
+        const slice2 = buildMelonSlice();
+        slice2.position.set(-0.08, 0.415, 0.16);
+        slice2.rotation.y = 0.18;
+        slice2.scale.setScalar(0.92);
+
+        melonGroup.add(slice1, slice2);
         s3d.scene.add(melonGroup);
         registerClickable3D(melonGroup, 'watermelon');
 
