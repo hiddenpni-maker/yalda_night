@@ -3287,12 +3287,70 @@
         return `${getShareBaseUrl()}#g=${parts.join('~')}`;
       }
 
+      const SHORT_API_BASE = 'https://y.hiddenpni.workers.dev';
+      const shortUrlCache = new Map();
+      let hostShortLinkTimer = null;
+      let hostShortLinkSeq = 0;
+
+      function getShortCacheKey(payload) {
+        if (payload.t === 'gift') {
+          return `gift|${payload.n || ''}|${payload.s || ''}|${payload.g || ''}|${payload.m || ''}`;
+        }
+        return `host|${payload.n || ''}|${payload.w || ''}`;
+      }
+
+      async function requestShortUrl(payload) {
+        const key = getShortCacheKey(payload);
+        if (shortUrlCache.has(key)) return shortUrlCache.get(key);
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 3500) : null;
+        try {
+          const resp = await fetch(`${SHORT_API_BASE}/api/links`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            signal: ctrl ? ctrl.signal : undefined,
+          });
+          if (!resp.ok) return null;
+          const data = await resp.json();
+          if (data && data.url) {
+            shortUrlCache.set(key, data.url);
+            return data.url;
+          }
+          return null;
+        } catch (_) {
+          return null;
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+      }
+
+      function scheduleHostShortLink(name, welcome) {
+        const cleanName = String(name || '').trim() || DEFAULT_HOST_NAME;
+        const cleanWelcome = String(welcome || '').trim() || DEFAULT_HOST_WELCOME;
+        const payload = { t: 'host', n: cleanName, w: cleanWelcome };
+        const key = getShortCacheKey(payload);
+        if (shortUrlCache.has(key)) {
+          generatedLinkText.textContent = shortUrlCache.get(key);
+          return;
+        }
+        if (hostShortLinkTimer) clearTimeout(hostShortLinkTimer);
+        const seq = ++hostShortLinkSeq;
+        hostShortLinkTimer = setTimeout(async () => {
+          const shortUrl = await requestShortUrl(payload);
+          if (seq !== hostShortLinkSeq || !shortUrl) return;
+          generatedLinkText.textContent = shortUrl;
+        }, 450);
+      }
+
       function updateHostUI() {
         const name = hostProfile.name.trim() || DEFAULT_HOST_NAME;
         const welcome = hostProfile.welcome.trim() || DEFAULT_HOST_WELCOME;
         hostBannerTitle.textContent = `سفره‌ی یلدایِ ${name}`;
         hostBannerWelcome.textContent = welcome;
-        generatedLinkText.textContent = buildHostShareUrl(name, welcome);
+        const key = getShortCacheKey({ t: 'host', n: name, w: welcome });
+        generatedLinkText.textContent = shortUrlCache.get(key) || buildHostShareUrl(name, welcome);
+        scheduleHostShortLink(name, welcome);
       }
 
       function setMyLinkMode(mode) {
@@ -3347,6 +3405,13 @@
         giftCelebrationOverlay.classList.remove('hidden');
         playArpeggio(meta.notes);
         spawnSparks(window.innerWidth * 0.5, window.innerHeight * 0.42, 42, meta.colors);
+        requestShortUrl({
+          t: 'gift',
+          n: hostProfile.name,
+          s: giftObj.sender,
+          g: giftObj.gift,
+          m: giftObj.message
+        });
       }
 
       function renderGiftsGrid() {
@@ -3411,7 +3476,21 @@
       });
 
       document.getElementById('copyPersonalLinkBtn').addEventListener('click', () => {
-        copyToClipboard(generatedLinkText.textContent, 'لینک اختصاصی سفره‌ی یلدات کپی شد! بفرست برای دوستات.');
+        const name = hostProfile.name.trim() || DEFAULT_HOST_NAME;
+        const welcome = hostProfile.welcome.trim() || DEFAULT_HOST_WELCOME;
+        const key = getShortCacheKey({ t: 'host', n: name, w: welcome });
+        const cached = shortUrlCache.get(key);
+        if (cached) {
+          generatedLinkText.textContent = cached;
+          copyToClipboard(cached, 'لینک کوتاه اختصاصی سفره‌ی یلدات کپی شد!');
+          return;
+        }
+        const fallback = generatedLinkText.textContent || buildHostShareUrl(name, welcome);
+        requestShortUrl({ t: 'host', n: name, w: welcome }).then((shortUrl) => {
+          const finalUrl = shortUrl || fallback;
+          generatedLinkText.textContent = finalUrl;
+          copyToClipboard(finalUrl, 'لینک اختصاصی سفره‌ی یلدات کپی شد! بفرست برای دوستات.');
+        });
       });
 
       document.querySelectorAll('.gift-opt-btn').forEach(btn => {
@@ -3607,13 +3686,27 @@
       document.getElementById('celebDoneBtn').addEventListener('click', () => giftCelebrationOverlay.classList.add('hidden'));
       document.getElementById('copyGiftShareLinkBtn').addEventListener('click', () => {
         if (!activeCelebGift) return;
-        const url = buildGiftShareUrl(
+        const payload = {
+          t: 'gift',
+          n: hostProfile.name,
+          s: activeCelebGift.sender,
+          g: activeCelebGift.gift,
+          m: activeCelebGift.message
+        };
+        const cached = shortUrlCache.get(getShortCacheKey(payload));
+        if (cached) {
+          copyToClipboard(cached, 'لینک کوتاهِ این هدیه کپی شد! هر کی بازش کنه انیمیشنش اجرا می‌شه.');
+          return;
+        }
+        const fallback = buildGiftShareUrl(
           hostProfile.name,
           activeCelebGift.sender,
           activeCelebGift.gift,
           activeCelebGift.message
         );
-        copyToClipboard(url, 'لینکِ اختصاصی این هدیه کپی شد! هر کی بازش کنه انیمیشنش اجرا می‌شه.');
+        requestShortUrl(payload).then((shortUrl) => {
+          copyToClipboard(shortUrl || fallback, 'لینکِ اختصاصی این هدیه کپی شد! هر کی بازش کنه انیمیشنش اجرا می‌شه.');
+        });
       });
 
       // Gift current Hafez reading directly to My Link table
@@ -3633,12 +3726,24 @@
         openGiftCelebration(hafezGift);
       });
 
-      // Parse incoming short (#u=, #h=, #g=) or legacy (#yalda=) hash!
+      // Parse incoming Cloudflare short link payload or hash (#u=, #h=, #g=, #yalda=)!
       function handleIncomingHash() {
         const hash = window.location.hash || '';
         let data = null;
 
-        if (hash.startsWith('#u=') || hash === '#u') {
+        if (window.__YALDA_SHORT_LINK__) {
+          data = window.__YALDA_SHORT_LINK__;
+          window.__YALDA_SHORT_LINK__ = null;
+          const shortCode = window.location.pathname.replace(/^\/+|\/+$/g, '');
+          if (shortCode && data && data.t === 'host' && data.n) {
+            const key = getShortCacheKey({
+              t: 'host',
+              n: String(data.n).trim() || DEFAULT_HOST_NAME,
+              w: String(data.w || '').trim() || DEFAULT_HOST_WELCOME
+            });
+            shortUrlCache.set(key, `${SHORT_API_BASE}/${shortCode}`);
+          }
+        } else if (hash.startsWith('#u=') || hash === '#u') {
           const raw = hash === '#u' ? '0' : hash.slice(3);
           if (!raw || raw === '0') {
             data = { t: 'host', n: DEFAULT_HOST_NAME, w: DEFAULT_HOST_WELCOME };
